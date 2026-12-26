@@ -1,354 +1,359 @@
-const concepts = {
-  voltage: { title: "Mohamed Tarek — Voltage", theme: "#0d1312" },
-  atlas: { title: "Mohamed Tarek — Bio-Atlas", theme: "#eee8d9" },
-  signal: { title: "Mohamed Tarek — Signal / Form", theme: "#f4e849" }
-};
-
 const featured = [
   {
-    id: "pawlogic", name: "PawLogic", category: "Veterinary AI · Health software",
-    summary: "A bilingual veterinary hospital platform with a clinical workspace and multimodal AI clinical decision-support system.",
-    tags: ["English + Arabic", "Clinical workspace", "Multimodal AI"],
-    screens: [
-      { src: "assets/pawlogic-01.webp", label: "Hospital homepage", alt: "PawLogic bilingual veterinary hospital homepage" },
-      { src: "assets/pawlogic-02.webp", label: "Veterinary clinical desk", alt: "PawLogic veterinarian clinical desk with synthetic demo records" },
-      { src: "assets/pawlogic-03.webp", label: "Renal assessment workflow", alt: "PawLogic renal ultrasound and lab assessment workflow using demo data" }
+    id: "pawlogic", name: "PawLogic Smart Veterinary Hospital", category: "Veterinary AI · Health software",
+    summary: "Bilingual veterinary-hospital platform with owner, clinician, and admin workspaces alongside AI-supported clinical workflows.",
+    details: [
+      "Combines bilingual English/Arabic pages with Arabic right-to-left support and a three-step appointment-booking flow.",
+      "Provides separate Pet Owner, Vet Clinical Desk, and Admin Dashboard workspaces; the owner portal includes medical history and an Egypt vaccination registry.",
+      "Includes a hybrid emergency-triage chat powered by the Gemini API.",
+      "Its FastAPI AI microservice connects renal-ultrasound inference, tabular canine-CKD models, Grad-CAM explainability, and BSAVA smart-pharmacy recommendations.",
+      "The documented stack includes a TypeScript full-stack app and Python AI service."
+    ], tags: ["English + Arabic RTL", "React · TypeScript", "FastAPI · PyTorch", "Clinical AI"],
+    visuals: [
+      {src:"assets/source-evidence/01_pawlogic_home.webp",alt:"PawLogic home page",label:"Product screenshot · home"},
+      {src:"assets/source-evidence/02_pawlogic_vet_clinical_desk.webp",alt:"PawLogic veterinarian clinical desk",label:"Product screenshot · clinical desk"},
+      {src:"assets/source-evidence/03_pawlogic_ai_ckd_assessment.webp",alt:"PawLogic AI canine kidney assessment workflow",label:"Product screenshot · AI assessment"}
     ]
   },
   {
-    id: "trainify", name: "Trainify", category: "SaaS · Fitness technology",
-    summary: "A multi-tenant online coaching product bringing together a NestJS backend, Next.js web app, and Flutter mobile client with offline sync.",
-    tags: ["NestJS API", "Next.js", "Flutter · Offline sync"],
-    screens: [
-      { src: "assets/trainify-01.webp", label: "Product overview", alt: "Trainify online trainer SaaS homepage" },
-      { src: "assets/trainify-02.webp", label: "Coaching workspace", alt: "Trainify coaching features and coach-trainee workflows" },
-      { src: "assets/trainify-03.webp", label: "Plan selection workflow", alt: "Trainify coach plans and trainee packages workflow" }
+    id: "trainify", name: "FitPro Coach · Trainify", category: "SaaS · Fitness technology",
+    summary: "Multi-tenant coaching software for fitness coaches and training brands to manage clients, plans, progress, and communication across web and mobile.",
+    details: [
+      "The product includes a NestJS backend API, Next.js web application, and Flutter mobile client with offline synchronization.",
+      "Documented backend modules cover authentication, tenants, subscriptions, workouts, nutrition, check-ins, goals, chat, notifications, and templates.",
+      "Real-time communication uses Socket.IO; Redis supports caching and pub/sub.",
+      "The web dashboard includes Chart.js analytics, language context, and theme switching; the mobile app uses Hive for local offline persistence.",
+      "The source uses the names FitPro Coach and Trainify across related iterations."
+    ], tags: ["NestJS · TypeScript", "Next.js", "Flutter · offline sync", "Fitness SaaS"],
+    visuals: [
+      {src:"assets/source-evidence/01_trainify_home.webp",alt:"Trainify product homepage",label:"Product screenshot · overview"},
+      {src:"assets/source-evidence/02_trainify_features.webp",alt:"Trainify coaching features",label:"Product screenshot · coaching features"},
+      {src:"assets/source-evidence/03_trainify_workflow.webp",alt:"Trainify coach and trainee workflow",label:"Product screenshot · workflow"}
     ]
   },
   {
-    id: "darak", name: "Darak", category: "Real estate · Full-stack web",
-    summary: "A full-stack luxury real estate platform and administrative property-management system, built across related product iterations.",
-    tags: ["Full-stack platform", "Property management", "Arabic-first UI"],
-    screens: [
-      { src: "assets/darak-01.webp", label: "Platform homepage", alt: "Darak Arabic luxury real estate platform homepage" },
-      { src: "assets/darak-02.webp", label: "Residential catalogue", alt: "Darak residential property catalogue with search and filters" },
-      { src: "assets/darak-03.webp", label: "Consultations hub", alt: "Darak real estate consultations and knowledge hub" }
+    id: "darak", name: "Darak Real Estate Platform", category: "Real estate · Full-stack web",
+    summary: "Real-estate platform with a public property catalog and role-based workspace for listings, media, brochures, and sales leads.",
+    details: [
+      "The public catalog covers residential and commercial properties, houses, land, offices, and under-construction listings, with property detail and consultation pages.",
+      "Admin and sales workspaces document super-admin and sales roles, listing lifecycle statuses, and draft, published, or hidden visibility.",
+      "Media management includes Cloudinary image uploads and categorized PDF brochures such as project brochures, floor plans, and price lists.",
+      "The project also documents lead assignment, notifications, SEO fields, Google Sheets lead synchronization, and automated tests.",
+      "The source describes related implementation iterations, including a TanStack Start frontend."
+    ], tags: ["React · TypeScript", "PostgreSQL · Prisma", "Cloudinary", "Property platform"],
+    visuals: [
+      {src:"assets/source-evidence/01_darak_home.webp",alt:"Darak real-estate home page",label:"Product screenshot · home"},
+      {src:"assets/source-evidence/02_darak_residential_catalog.webp",alt:"Darak residential property catalog",label:"Product screenshot · catalog"},
+      {src:"assets/source-evidence/03_darak_consultations.webp",alt:"Darak consultations and information page",label:"Product screenshot · consultations"}
     ]
   },
   {
-    id: "retinaguard", name: "RetinaGuard AI", category: "Healthcare AI · Bioinformatics",
-    summary: "A multi-platform diabetic-retinopathy screening system, combining a deep-learning classifier with mobile and web application components.",
-    tags: ["Deep learning", "Computer vision", "Web + mobile"],
-    screens: [
-      { src: "assets/retinaguard-01.webp", label: "Screening overview", alt: "RetinaGuard AI diabetic-retinopathy screening landing page" },
-      { src: "assets/retinaguard-02.webp", label: "Retinal analysis workspace", alt: "RetinaGuard AI retinal image analysis workspace" },
-      { src: "assets/retinaguard-03.webp", label: "Clean analysis dashboard", alt: "RetinaGuard AI clinical analysis dashboard in its clean initial state" }
+    id: "retinaguard", name: "RetinaGuard AI", category: "Healthcare AI · Medical imaging",
+    summary: "Multi-platform diabetic-retinopathy screening workflow for fundus images, with deep-learning classification and Grad-CAM explainability.",
+    details: [
+      "The documented model uses PyTorch and EfficientNet-B3 for diabetic-retinopathy image classification, with Grad-CAM comparison visualizations.",
+      "A Flutter mobile screening client supports image selection, localization, and inference requests.",
+      "The supplied project files also document an Expo/React Native application and a React/TypeScript/Vite clinical web frontend.",
+      "The project includes mobile and web components around the image-screening workflow."
+    ], tags: ["PyTorch · EfficientNet-B3", "Grad-CAM", "Flutter", "Web + mobile"],
+    visuals: [
+      {src:"assets/source-evidence/01_retinaguard_landing.webp",alt:"RetinaGuard AI landing page",label:"Product screenshot · overview"},
+      {src:"assets/source-evidence/02_retinaguard_analyze.webp",alt:"RetinaGuard AI image analysis screen",label:"Product screenshot · image analysis"},
+      {src:"assets/source-evidence/03_retinaguard_dashboard.webp",alt:"RetinaGuard AI dashboard",label:"Product screenshot · dashboard"}
     ]
   },
   {
-    id: "hyperion", name: "Hyperion PACS", category: "Medical software · Imaging AI",
-    summary: "A desktop medical-imaging workstation and radiology workflow assistant, with image viewing and report-drafting tools.",
-    tags: ["Electron.js", "DICOM / imaging", "Radiology workflow"],
-    screens: [
-      { src: "assets/hyperion-01.webp", label: "Diagnostic workspace", alt: "Hyperion radiology AI PACS diagnostic workspace" },
-      { src: "assets/hyperion-02.webp", label: "Viewer · public-domain sample", alt: "Hyperion image viewer displaying a public-domain chest X-ray sample" }
+    id: "hyperion", name: "Hyperion Radiology AI", category: "Medical software · Imaging workflow",
+    summary: "Windows desktop imaging workstation for viewing DICOM and common image formats, with AI-assisted draft-report workflows.",
+    details: [
+      "A native Windows application built with Electron wraps a local Express server.",
+      "The viewer parses DICOM and also supports PNG, JPG, TIFF, WebP, and BMP inputs.",
+      "A PACS status panel and diagnostic workspace are presented in a dark clinical interface.",
+      "Case history is stored locally; the supplied documentation says patient records are not cached in a cloud database.",
+      "AI-assisted reports are drafts and include an explicit clinical-verification disclaimer."
+    ], tags: ["Electron · Node.js", "DICOM", "Windows desktop", "Radiology workflow"],
+    visuals: [
+      {src:"assets/source-evidence/01_hyperion_workspace.webp",alt:"Hyperion radiology diagnostic workspace",label:"Product screenshot · workspace"},
+      {src:"assets/source-evidence/02_hyperion_pacs_viewer_demo_xray.webp",alt:"Hyperion viewer using a public-domain chest X-ray sample",label:"Product screenshot · viewer demo"}
     ]
   }
 ];
 
 const archive = [
-  { name: "MedAware AI", category: "Health AI · Medication information", summary: "Bilingual medication information, drug-interaction checking, and handwritten prescription-reading workflows.", tags: ["Arabic + English", "Medication information", "Prescription reader"], image: { src: "assets/medaware-01.webp", alt: "MedAware bilingual medication assistant homepage with 3D pill and molecule canvas" } },
-  { name: "Egypt Real Estate Marketplace", category: "Web · Real estate", summary: "A property listing and discovery marketplace built with Next.js, Firebase, and Google Maps.", tags: ["Next.js", "Firebase", "Google Maps"] },
-  { name: "Quran Recitation & AI Reflection App", category: "Web + Android", summary: "An Arabic Quran reading and audio-recitation app with AI-assisted tafsir and reflection workflows.", tags: ["Arabic", "Audio recitation", "Web + Android"] },
-  { name: "Car Showroom Web App", category: "Web · Interactive product UI", summary: "An interactive automotive showroom built with React, Vite, Tailwind CSS, and Radix UI.", tags: ["React", "Vite", "Tailwind CSS"] },
-  { name: "Canine CKD & Renal Ultrasound Models", category: "AI · Bioinformatics", summary: "A deep-learning and tabular machine-learning model suite for canine CKD detection and staging, plus renal-ultrasound abnormality classification.", tags: ["Deep learning", "Tabular ML", "Ultrasound"] },
-  { name: "DermaScan AI", category: "Healthcare AI · Early concept", summary: "An early skin-cancer detection concept and system architecture, documented in project scaffolding and technical presentations.", tags: ["Concept", "System architecture", "Medical imaging"] },
-  { name: "Glipizide vs. Repaglinide · Molecular Journey", category: "Bioinformatics · Scientific visualization", summary: "A Python pipeline for scientific molecular visualization and educational-film production comparing two medicines.", tags: ["Python", "Molecular visualization", "Scientific communication"] },
-  { name: "Data Analysis Dashboard", category: "Data analysis · Business intelligence", summary: "A Power BI dashboard project using Excel and Power Query data preparation, interactive KPIs, slicers, and visual analytics.", tags: ["Power BI", "Power Query", "DAX"] },
-  { name: "8-Bit ALU Simulator", category: "Computer science · C++17", summary: "A standalone 8-bit arithmetic logic unit simulator accompanied by a technical report, study guide, and flowchart.", tags: ["C++17", "Digital logic", "Technical report"] },
-  { name: "C# Windows Forms & Database Apps", category: "Archived coursework", summary: "A collection of Windows Forms desktop applications and ASP.NET Core web exercises from foundational software-engineering and database coursework.", tags: ["C#", ".NET", "Databases"] },
-  { name: "Coffee Shop Static Website", category: "Archived · Front-end", summary: "A static coffee-shop website built with vanilla HTML, CSS, and JavaScript.", tags: ["HTML", "CSS", "JavaScript"] }
+  {
+    id:"medaware",name:"MedAware AI",category:"Health AI · Medication information",
+    summary:"Bilingual educational medication lookup, drug-interaction checking, and handwritten-prescription reading for Egyptian-market medicines.",
+    details:[
+      "Medication lookup covers Egyptian-market medicines, active ingredients, drug–drug interactions, and FDA reference titles.",
+      "Handwritten prescription images are read using two OCR passes through the Gemini API. A medicine is marked as matched only when both passes agree; discrepancies are flagged for manual review.",
+      "The supplied project documentation says prescription images are not saved locally and the Gemini API key is kept in memory rather than written to disk or logged.",
+      "The documented workflows are medication-information and prescription-reading support; the source does not describe them as clinical advice."
+    ],tags:["Arabic + English","Medication lookup","Interaction checking","Prescription reader"],
+    visuals:[]
+  },
+  {
+    id:"egypt-real-estate",name:"Egypt Real Estate Marketplace",category:"Web · Egyptian property listings",
+    summary:"Marketplace for browsing property listings for sale or rent, viewing locations, submitting listings, and managing them through a dashboard.",
+    details:[
+      "Listings display prices in Egyptian pounds, sale-or-rent status, location details, and property photos.",
+      "The documented Next.js app includes property browsing, listing creation, user-dashboard, and API sections.",
+      "Firebase supports application data and services; Google Maps provides geographic visualization.",
+      "The supplied source documents no verified UI screenshots or public demo for this project."
+    ],tags:["Next.js · React","Firebase","Google Maps","Marketplace"],visuals:[]
+  },
+  {
+    id:"quran",name:"Quran Recitation & AI Reflection App",category:"Web + Android · Arabic reading",
+    summary:"Arabic Quran reader and audio-recitation app with AI-assisted tafsir and reflection tools, personal notes, and daily devotional features.",
+    details:[
+      "Includes a Surah directory and reader powered by the AlQuran Cloud API, with last-read position tracking.",
+      "Multi-reciter audio playback supports ayah-level synchronization; Mishary Rashid Alafasy is the default reciter.",
+      "A server-side Gemini API integration supports AI tafsir, reflection, and verse contemplation.",
+      "The source also lists favorites, a personal notes archive, a devotional hub, prayer times, and web/Android packaging with Capacitor."
+    ],tags:["React · TypeScript","Gemini API","Capacitor","Web + Android"],
+    visuals:[{src:"assets/source-evidence/app_icon.webp",alt:"Quran Recitation and AI Reflection project app icon",label:"Supplied project asset · app icon"}]
+  },
+  {
+    id:"car-showroom",name:"Car Showroom Web Application",category:"Web · Interactive product UI",
+    summary:"Responsive digital car-showroom concept with a vehicle catalog, interactive carousel, and motion transitions.",
+    details:[
+      "The project is documented as a modern digital showroom interface for presenting a vehicle catalog.",
+      "The responsive UI uses React components, Radix UI primitives, and Tailwind CSS.",
+      "Framer Motion provides transitions and Embla Carousel supports carousels; the source also lists routing and form libraries.",
+      "No verified project screenshot was included in the supplied materials; the card artwork is labeled as illustrative."
+    ],tags:["React · Vite","Tailwind CSS","Framer Motion","Embla Carousel"],visuals:[]
+  },
+  {
+    id:"canine-ckd",name:"Canine CKD & Renal Ultrasound Models",category:"AI · Veterinary imaging",
+    summary:"Machine-learning models for canine chronic-kidney-disease detection and staging, plus renal-ultrasound abnormality classification.",
+    details:[
+      "The suite includes binary CKD detection and a tabular scikit-learn model for multiclass staging.",
+      "A multi-label renal-ultrasound CNN classifies six documented abnormality labels: cyst, pyramid, hydronephrosis, others, bad_diff, and hyperecogenic.",
+      "The source describes class-imbalance weighting and per-class tuned decision thresholds. It reports validation F1 values ranging from 0.337 for “others” to 0.780 for hydronephrosis.",
+      "Grad-CAM explainability is integrated into the PawLogic AI microservice. The supplied image is a model-explainability artifact, not a product screenshot."
+    ],tags:["Python · PyTorch","scikit-learn","Renal ultrasound","Grad-CAM"],
+    visuals:[{src:"assets/source-evidence/09_AI_GradCAM_and_6Signs.webp",alt:"Canine renal-ultrasound model Grad-CAM and six-class artifact",label:"Source artifact · Grad-CAM and class examples"}]
+  },
+  {
+    id:"dermascan",name:"DermaScan AI · Skin Cancer Detection Concept",category:"Healthcare AI · Early concept",
+    summary:"Early concept and system architecture for a deep-learning skin-lesion screening workflow.",
+    details:[
+      "The supplied handoff describes a concept and system architecture intended to explore early screening of skin lesions.",
+      "The planned structure separates backend/app, frontend, model/checkpoints, data/raw, data/processed, and storage areas.",
+      "English and Arabic technical presentation decks document the proposed deep-learning system design.",
+      "The local backend, frontend, and model folders were empty scaffolding; the supplied source does not establish a runnable app or trained model. No app screenshot was supplied."
+    ],tags:["Concept","System architecture","Deep learning","Computer vision"],visuals:[]
+  },
+  {
+    id:"pharmacy-drug-journey",name:"Glipizide vs. Repaglinide · Molecular Journey",category:"Bioinformatics · Scientific visualization",
+    summary:"Python-based molecular-visualization and educational-film pipeline comparing the pharmacokinetic journeys of Glipizide and Repaglinide.",
+    details:[
+      "The pipeline retrieves PubChem 2D/3D structures and conformers and renders CPK ball-and-stick molecular visuals.",
+      "The documented production is an 18-scene, three-minute Full HD film tracing tablet disintegration, absorption, hepatic metabolism, and excretion.",
+      "The source package includes 18 composited 1920×1080 keyframes, a shot list, visual style guide, and scientific review log grounded in PubChem, FDA, and NCBI references.",
+      "It also includes a synchronized Arabic voice-over script, SRT subtitles, English scientific HUD overlays, and Python production scripts."
+    ],tags:["Python","PubChem","Molecular visualization","Scientific film"],
+    visuals:[
+      {src:"assets/source-evidence/scene_01_opening.webp",alt:"Opening scene from the Glipizide and Repaglinide educational film",label:"Film frame · opening"},
+      {src:"assets/source-evidence/scene_02_authentic_3d_molecules.webp",alt:"Molecular visualization scene from the educational film",label:"Film frame · 3D molecules"},
+      {src:"assets/source-evidence/scene_08_liver_sinusoids_first_pass.webp",alt:"Liver-sinusoid first-pass scene from the educational film",label:"Film frame · hepatic metabolism"},
+      {src:"assets/source-evidence/scene_10_repaglinide_oatp1b1_cyp.webp",alt:"Repaglinide transport and metabolism scene from the educational film",label:"Film frame · Repaglinide"}
+    ]
+  },
+  {
+    id:"data-analysis",name:"Data Analysis Dashboard",category:"Data analysis · Portfolio listing",
+    summary:"A dashboard is listed on the earlier portfolio, but the supplied handoff did not verify a dashboard codebase, project details, or screenshots.",
+    details:[
+      "The supplied project catalog records this title as an item on the earlier live portfolio.",
+      "The handoff scan found no verified local codebase for a Data Analysis project.",
+      "A similarly named folder contained 12 course videos, not a dashboard project. The supplied materials therefore do not verify a Power BI dashboard, dataset, KPIs, or implementation details.",
+      "No project screenshot was supplied; the card uses a clearly labeled illustrative cover rather than a fabricated dashboard image."
+    ],tags:["Portfolio listing","Project source not verified"],visuals:[]
+  },
+  {
+    id:"alu",name:"8-Bit ALU Simulator",category:"Computer science · C++17",
+    summary:"Standalone C++17 simulator for low-level 8-bit arithmetic and bitwise logic operations, with a report, bilingual study guide, and flowchart.",
+    details:[
+      "Implemented as a zero-dependency, single-file C++17 program for coursework and educational demonstration.",
+      "The supplied source states that it compiles with -Wall -Wextra -pedantic -O2.",
+      "The project package includes a four-page technical report, Arabic/English study guide, and system flowchart.",
+      "The card image is the supplied flowchart artifact, not an application screenshot."
+    ],tags:["C++17","Digital logic","Flowchart","Technical report"],
+    visuals:[{src:"assets/source-evidence/ALU_Flowchart.webp",alt:"8-bit ALU simulator source flowchart",label:"Source artifact · system flowchart"}]
+  },
+  {
+    id:"csharp-apps",name:"C# Windows Forms & Database Apps",category:"Archived coursework · C#/.NET",
+    summary:"Archived desktop and web coursework exploring Windows Forms interfaces, database operations, and ASP.NET Core Razor Pages.",
+    details:[
+      "The documented Hospital Patient Records Windows Forms app supports insert, new, update, and delete operations for patient fields.",
+      "The coursework also includes a Windows Forms calculator and a FLASH POINT app backed by a local SQL Server .mdf database.",
+      "An ASP.NET Core Razor Pages exercise includes Index, About, Contact, and Privacy pages.",
+      "The source describes foundational practice in CRUD operations, desktop GUI design, local SQL Server integration, and Razor Pages. No verified UI screenshots were supplied."
+    ],tags:["C# · .NET","Windows Forms","SQL Server LocalDB","ASP.NET Core"],visuals:[]
+  },
+  {
+    id:"coffee-shop",name:"Coffee Shop Static Website",category:"Archived · Front-end",
+    summary:"Early static coffee-shop website exploring responsive front-end layout, styling, and small-business storefront assets.",
+    details:[
+      "The source describes a static project organized into index.html, CSS, JavaScript, images, and favicon assets.",
+      "Its documented scope is practice with responsive front-end layout, styling, and static asset organization.",
+      "The handoff identifies this as an archived early web project and includes no verified UI screenshot, public repository, or live demo."
+    ],tags:["HTML5","CSS3","JavaScript","Static site"],visuals:[]
+  }
 ];
 
 const skills = ["Python", "JavaScript", "React", "Node.js", "FastAPI", "Electron.js", "Healthcare AI", "Bioinformatics", "Deep Learning", "Computer Vision", "Medical Imaging", "DICOM / PACS", "Power BI", "Power Query", "SQL", "Git / GitHub"];
 const $ = (selector, root = document) => root.querySelector(selector);
-const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
-const photo = `<img src="assets/mohamed-tarek-portrait.png" alt="Portrait of Mohamed Tarek" width="300" height="400" fetchpriority="high">`;
-const voltagePhoto = `<img src="assets/mohamed-tarek-instagram-first.jpg" alt="Portrait of Mohamed Tarek" width="1440" height="1920" fetchpriority="high">`;
+const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const galleryKey = (scope, project) => `${scope}-${project.id}`;
 
-function modelPanel(kind = "full") {
-  const className = kind === "badge" ? "model-panel atlas-model-badge" : "model-panel";
-  return `<section class="${className}" aria-label="Interactive 3D workbench">
-    <div class="model-panel-head"><span><i class="picker-pulse" aria-hidden="true"></i> Procedural 3D / live model</span><span id="model-coordinate">DNA · 01</span></div>
-    <div class="model-stage"><canvas id="workbench-canvas" tabindex="0" aria-label="Interactive 3D scientific visualization. Drag to rotate, or use the arrow keys."></canvas><div class="canvas-fallback" aria-live="polite">Procedural visual model<br>DNA · CELL · NETWORK</div></div>
-    <div class="model-panel-foot"><div><div class="model-name" id="model-title">Double helix</div><div class="model-caption" id="model-caption">A procedural biomolecule-inspired visualization.</div></div><div class="model-controls" role="group" aria-label="Choose 3D model"><button type="button" data-model="dna" aria-pressed="true">DNA</button><button type="button" data-model="cell" aria-pressed="false">CELL</button><button type="button" data-model="network" aria-pressed="false">AI</button></div></div>
-    ${kind === "full" ? `<div class="model-instruction">Drag to rotate · scroll to move through the work</div>` : ""}
-  </section>`;
-}
-
-function voltageHero() {
-  return `<section id="top" class="voltage-hero reveal">
-    <div class="voltage-copy">
-      <div class="eyebrow"><i></i> AI student <span>/</span> independent developer</div>
-      <h1 class="display-title"><span>Software</span><span>for the</span><span class="title-last"><em>human</em> side</span><span>of AI<span style="color:var(--accent-2)">.</span></span></h1>
-      <p class="intro-copy">Mohamed Tarek works across healthcare AI, medical software, Bioinformatics, and full-stack products.</p>
-      <div class="cta-row"><a class="cta primary" href="#work">See selected work <span aria-hidden="true">↓</span></a><a class="cta secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
-      <div class="hero-row"><span>01—05 <b>Selected projects</b></span><span>Independent work</span></div>
-    </div>
-    <div class="voltage-art" aria-label="Mohamed's portrait and a procedural scientific 3D model">
-      <div class="voltage-photo">${voltagePhoto}<span class="photo-caption">Mohamed Tarek<small>AI student · independent developer</small></span></div>
-      ${modelPanel("full")}
-      <div class="voltage-stamp" aria-hidden="true">BIO<span>×</span>AI<small>WORKS / 2026</small></div>
-    </div>
-  </section>
-  <div class="ticker-band" aria-label="Areas of work"><div class="ticker-track"><span>Healthcare AI</span><span>Bioinformatics</span><span>Medical software</span><span>Full-stack products</span><span>Healthcare AI</span><span>Bioinformatics</span><span>Medical software</span><span>Full-stack products</span></div></div>`;
-}
-
-function atlasHero() {
-  return `<section id="top" class="atlas-hero reveal">
-    <div class="atlas-portrait-column">
-      <div class="atlas-orbit-disc" aria-hidden="true"></div>
-      <div class="atlas-index"><span>FIELD NOTE 01</span><span>AI · BIO · SOFTWARE</span></div>
-      <div class="atlas-specimen-card">${photo}<span class="photo-caption">Mohamed Tarek<small>Delta University · AI</small></span></div>
-      ${modelPanel("badge")}
-    </div>
-    <div class="atlas-copy">
-      <span class="overline">Portfolio / selected work / 2026</span>
-      <div class="eyebrow"><i></i> A builder's field guide</div>
-      <h1 class="display-title"><span>Curiosity,</span><span>put to</span><span><em>work.</em></span></h1>
-      <p class="intro-copy">An AI student and independent developer exploring the space between biological data, healthcare, and useful software.</p>
-      <div class="cta-row"><a class="cta primary" href="#work">Open the field notes <span aria-hidden="true">↓</span></a><a class="cta secondary" href="assets/mohamed-tarek-cv.pdf" download>CV · PDF <span aria-hidden="true">↗</span></a></div>
-      <div class="atlas-mark">A portfolio of interfaces, models & systems — made independently.</div>
-    </div>
-  </section>`;
-}
-
-function signalHero() {
-  return `<section id="top" class="signal-hero reveal">
-    <div class="signal-hero-copy">
-      <div class="eyebrow"><i></i> Mohamed Tarek / AI student / developer</div>
-      <h1 class="display-title"><span>From</span><span class="title-accent">signal</span><span>to <em>software.</em></span></h1>
-      <p class="intro-copy">Healthcare AI. Medical software. Full-stack products. A portfolio of work built independently by Mohamed Tarek.</p>
-      <div class="cta-row"><a class="cta primary" href="#work">View the work <span aria-hidden="true">↘</span></a><a class="cta secondary" href="#contact">Contact <span aria-hidden="true">↗</span></a></div>
-      <div class="signal-stats"><div class="signal-stat"><b>AI</b>Study / practice</div><div class="signal-stat"><b>BIO</b>Data / systems</div><div class="signal-stat"><b>UI</b>Interfaces / products</div></div>
-      <div class="signal-telemetry"><span>Portfolio status</span><b>READY TO EXPLORE</b></div>
-    </div>
-    <div class="signal-hero-visual" aria-label="Mohamed's portrait and a procedural AI network model">
-      <span class="signal-stamp">Independent work · 2026</span>
-      <div class="signal-photo">${photo}<span class="photo-caption">Mohamed Tarek<small>Artificial Intelligence · Developer</small></span></div>
-      ${modelPanel("full")}
-    </div>
-  </section>`;
-}
-
-function gallery(project) {
-  const images = project.screens.map((s, i) => `<img src="${escapeHTML(s.src)}" alt="${escapeHTML(s.alt)}" ${i === 0 ? 'loading="eager"' : 'loading="lazy"'} ${i ? 'hidden' : ''} data-screen="${i}" width="1440" height="900">`).join("");
-  const first = project.screens[0];
-  return `<div class="gallery-stack"><div class="project-media" data-gallery="${project.id}">${images}</div><div class="gallery-bar"><span class="gallery-label">${escapeHTML(first.label)}</span><div class="gallery-controls"><button type="button" data-gallery-step="-1" aria-label="Previous ${escapeHTML(project.name)} screenshot">‹</button><span class="gallery-count" aria-live="polite">01 / ${String(project.screens.length).padStart(2,"0")}</span><button type="button" data-gallery-step="1" aria-label="Next ${escapeHTML(project.name)} screenshot">›</button></div></div></div>`;
-}
-
-function projectDetails(project, index, layout) {
-  const body = `<div class="project-content">
-    <div class="project-number"><span>${String(index+1).padStart(2,"0")} / 05</span><span>${escapeHTML(project.category)}</span></div>
-    <h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.summary)}</p>
-    <div class="tag-list">${project.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div>
-    <div class="solo-line">Built independently · solo project</div>
-    <div class="gallery-hold">${gallery(project)}</div>
+function galleryMarkup(project, key, compact = false) {
+  const visuals = project.visuals || [];
+  if (!visuals.length) {
+    const title = project.id === "data-analysis" ? "SOURCE DETAILS NOT VERIFIED" : (project.name.split(/[·&]/)[0].trim().toUpperCase());
+    const label = project.id === "data-analysis" ? "NO SOURCE SCREENSHOTS PROVIDED" : project.id === "medaware" ? "TEXT-ONLY ABSTRACT COVER · NO PROJECT IMAGE" : "ILLUSTRATIVE COVER · NOT A PROJECT SCREENSHOT";
+    const ariaLabel = project.id === "medaware" ? "Text-based abstract MedAware AI cover; no project screenshot or photograph displayed" : `Illustrative cover for ${project.name}; not an app screenshot`;
+    const coverClass = project.id === "medaware" ? " medaware-text-cover" : "";
+    return `<div class="archive-illustration project-cover art-${(archive.indexOf(project) % 10) + 2}${coverClass}" role="img" aria-label="${esc(ariaLabel)}"><span class="illustration-orbit" aria-hidden="true"></span><span class="illustration-shape" aria-hidden="true"></span><b>${esc(title)}</b><small>${esc(label)}</small></div>`;
+  }
+  const item = visuals[0];
+  return `<div class="project-gallery ${compact ? "is-compact" : ""}" data-gallery-container="${esc(key)}" data-index="0">
+    <img data-gallery-image src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy">
+    <div class="gallery-bar"><span data-gallery-label>${esc(item.label)}</span>${visuals.length > 1 ? `<div class="gallery-controls" role="group" aria-label="${esc(project.name)} image gallery"><button type="button" data-gallery-step="-1" aria-label="Previous image">←</button><span data-gallery-count>01 / ${String(visuals.length).padStart(2,"0")}</span><button type="button" data-gallery-step="1" aria-label="Next image">→</button></div>` : ""}</div>
   </div>`;
-  if (layout === "signal") return `<article class="project-card signal-card reveal" id="project-${project.id}" data-project-id="${project.id}"><div class="project-num-block">${String(index+1).padStart(2,"0")}</div>${body.replace('<div class="gallery-hold">','<div class="project-media-wrap gallery-hold">')}</article>`;
-  return `<article class="project-card ${layout}-card reveal" id="project-${project.id}" data-project-id="${project.id}">${layout === "voltage" ? gallery(project) : ""}${body.replace('<div class="gallery-hold">','')}${layout === "atlas" ? `<div class="atlas-gallery-slot">${gallery(project)}</div>` : ""}</article>`;
 }
 
-function projectCard(project, index, layout) {
-  if (layout === "signal") {
-    const copy = `<div class="project-content"><div class="project-number"><span>FIELD ${String(index+1).padStart(2,"0")}</span><span>${escapeHTML(project.category)}</span></div><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.summary)}</p><div class="tag-list">${project.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div><div class="solo-line">Built independently · solo project</div></div>`;
-    return `<article class="project-card signal-card reveal" id="project-${project.id}" data-project-id="${project.id}"><div class="project-num-block">${String(index+1).padStart(2,"0")}</div>${copy}<div class="project-media-wrap">${gallery(project)}</div></article>`;
-  }
-  if (layout === "voltage") {
-    return `<article class="project-card voltage-card reveal" id="project-${project.id}" data-project-id="${project.id}">${gallery(project)}<div class="project-content"><div class="project-number"><span>PROJECT ${String(index+1).padStart(2,"0")}</span><span>${escapeHTML(project.category)}</span></div><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.summary)}</p><div class="tag-list">${project.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div><div class="solo-line">Built independently · solo project</div></div></article>`;
-  }
-  return `<article class="project-card atlas-card reveal" id="project-${project.id}" data-project-id="${project.id}">${gallery(project)}<div class="project-content"><div class="project-number"><span>SPECIMEN ${String(index+1).padStart(2,"0")}</span><span>${escapeHTML(project.category)}</span></div><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.summary)}</p><div class="tag-list">${project.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div><div class="solo-line">Built independently · solo project</div></div></article>`;
+function renderProject(project, index) {
+  const tags = project.tags.map(tag => `<span>${esc(tag)}</span>`).join("");
+  return `<article class="project-card" id="project-${esc(project.id)}">
+    <div class="project-visual"><div class="project-media">${galleryMarkup(project,galleryKey("card",project),true)}</div></div>
+    <div class="project-copy"><div class="project-meta"><span>${String(index + 1).padStart(2,"0")} / 05</span><span>${esc(project.category)}</span></div><h3>${esc(project.name)}</h3><p>${esc(project.summary)}</p><div class="tag-list">${tags}</div><p class="project-credit">Built independently · solo project</p><button class="project-details-trigger" type="button" data-details="featured:${esc(project.id)}">Explore full project details <span aria-hidden="true">↗</span></button></div>
+  </article>`;
 }
 
-function archiveSection() {
-  const cards = archive.map((item, i) => `<article class="archive-card reveal">${item.image ? `<div class="archive-image"><img src="${escapeHTML(item.image.src)}" alt="${escapeHTML(item.image.alt)}" loading="lazy" width="1440" height="900"></div>` : ""}<span class="overline">${String(i+6).padStart(2,"0")} · ${escapeHTML(item.category)}</span><h3>${escapeHTML(item.name)}</h3><p>${escapeHTML(item.summary)}</p><div class="tag-list">${item.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("")}</div></article>`).join("");
-  return `<details id="archive" class="archive-section reveal"><summary><span>Archive / 11 more projects</span><span class="archive-summary-note">All independent work · open index</span></summary><div class="archive-grid">${cards}</div></details>`;
+function renderArchive(project, index) {
+  const tags = project.tags.map(tag => `<span>${esc(tag)}</span>`).join("");
+  return `<article class="archive-card" id="project-${esc(project.id)}"><div class="archive-image">${galleryMarkup(project,galleryKey("card",project),true)}</div><p class="archive-meta">${String(index + 6).padStart(2,"0")} · ${esc(project.category)}</p><h3>${esc(project.name)}</h3><p>${esc(project.summary)}</p><div class="tag-list">${tags}</div><p class="project-credit">Built independently · solo project</p><button class="project-details-trigger" type="button" data-details="archive:${index}">Explore full project details <span aria-hidden="true">↗</span></button></article>`;
 }
 
-function workSection(layout) {
-  const cards = featured.map((project,i) => projectCard(project,i,layout)).join("");
-  if (layout === "atlas") {
-    const links = featured.map((p,i) => `<a href="#project-${p.id}" data-index-link="${p.id}"><span>${String(i+1).padStart(2,"0")}</span> ${escapeHTML(p.name)}</a>`).join("");
-    return `<section id="work" class="work-section atlas-work"><aside class="atlas-work-aside"><span class="overline">Index / 01—05</span><h2>Selected work</h2><p>Five featured projects, across healthcare AI, software, and product engineering.</p><nav class="atlas-index-list" aria-label="Featured project index">${links}</nav></aside><div class="atlas-work-grid">${cards}</div></section>${archiveSection()}`;
-  }
-  if (layout === "signal") return `<section id="work" class="work-section signal-work"><div class="signal-work-head"><div><span class="overline">Manifest / five solo projects</span><h2 class="section-heading">Selected <em>work.</em></h2></div><p class="section-lede">The real project screens, in the order chosen for this portfolio.</p></div><div class="signal-manifest">${cards}</div>${archiveSection()}</section>`;
-  return `<section id="work" class="work-section voltage-work"><div class="section-intro"><div><span class="overline">Selected work / 01—05</span><h2 class="section-heading">Built for <em>real work.</em></h2></div><p class="section-lede">Five featured solo projects. The interfaces shown are genuine project captures.</p></div><div class="voltage-list">${cards}</div>${archiveSection()}</section>`;
-}
+const allProjects = [...featured, ...archive];
+const projectMap = new Map(allProjects.map(project => [project.id, project]));
+$("#featured-projects").innerHTML = featured.map(renderProject).join("");
+$("#archive-grid").innerHTML = archive.map(renderArchive).join("");
+$("#skill-list").innerHTML = skills.map(skill => `<span>${esc(skill)}</span>`).join("");
 
-function aboutSection(layout) {
-  const heading = layout === "atlas" ? `Questions, then <em>useful tools.</em>` : layout === "signal" ? `Work with a <em>human signal.</em>` : `Curiosity, connected to <em>care.</em>`;
-  const copy = `I'm an Artificial Intelligence student at Delta University for Science and Technology and an independent developer. My work spans healthcare AI, medical imaging, Bioinformatics, and full-stack software.`;
-  return `<section id="about" class="about-section"><div class="hero-row"><span>About / 01</span><span>AI · Bioinformatics · Software</span></div><div class="about-grid"><h2>${heading}</h2><div><p>${copy}</p><p>I enjoy taking an idea from its first structure to an experience people can understand and use.</p><span class="overline">Selected skills</span><div class="skills-wrap">${skills.map(s=>`<span>${escapeHTML(s)}</span>`).join("")}</div></div></div></section>`;
-}
-
-function educationSection() {
-  return `<section id="education" class="education-section"><div class="hero-row"><span>Learning / 02</span><span>Education & training</span></div><div class="edu-grid"><div class="edu-item"><span class="edu-date">AI major · 2023–present</span><h3>Faculty of Artificial Intelligence</h3><p>Delta University for Science and Technology · Level 3 / Junior year</p></div><div><div class="edu-item"><span class="edu-date">Training · October 2025</span><h3>Data Analysis Training</h3><p>Microsoft Egypt, Kheir Misr & MCIT</p></div><div class="edu-item"><span class="edu-date">Certificates</span><p>ICDL · English B2 · Soft Skills · Marketing Fundamentals</p></div></div></div></section>`;
-}
-
-function contactSection(layout) {
-  const title = layout === "atlas" ? "Let's make something useful." : layout === "signal" ? "Talk / build / learn." : "Let's build what's next.";
-  return `<section id="contact" class="contact-section"><div><span class="overline">Contact / 03</span><h2>${escapeHTML(title)}</h2><p class="section-lede">Open to internships and entry-level opportunities in AI, healthcare software, and front-end development.</p></div><div class="contact-links"><a href="mailto:mt2036633@gmail.com">EMAIL <span>mt2036633@gmail.com ↗</span></a><a href="https://github.com/mody21tarek" target="_blank" rel="noreferrer">GITHUB <span>github.com/mody21tarek ↗</span></a><a href="https://www.linkedin.com/in/mohamed-tarek-827b48262" target="_blank" rel="noreferrer">LINKEDIN <span>mohamed-tarek ↗</span></a><a href="assets/mohamed-tarek-cv.pdf" download>CV · PDF <span>Download current CV ↗</span></a></div></section>`;
-}
-
-function renderConcept(name) {
-  const hero = name === "voltage" ? voltageHero() : name === "atlas" ? atlasHero() : signalHero();
-  const layout = name;
-  return `<div class="concept-shell ${layout}">${hero}${workSection(layout)}${aboutSection(layout)}${educationSection()}${contactSection(layout)}<footer class="site-footer"><span>Mohamed Tarek · Independent work</span><span>AI / Bioinformatics / Software</span><a href="#top">Back to top ↑</a></footer></div>`;
-}
-
-const params = new URLSearchParams(location.search);
-const requested = params.get("concept");
-const currentConcept = Object.hasOwn(concepts, requested) ? requested : "voltage";
-document.body.dataset.concept = currentConcept;
-document.title = concepts[currentConcept].title;
-$("meta[name='theme-color']").content = concepts[currentConcept].theme;
-document.querySelectorAll("[data-concept-link]").forEach(link => {
-  if (link.dataset.conceptLink === currentConcept) link.setAttribute("aria-current","page");
-  else link.removeAttribute("aria-current");
-});
-const app = $("#app");
-app.className = `concept-root ${currentConcept}`;
-app.innerHTML = renderConcept(currentConcept);
-
-// Galleries use the original supplied captures; keyboard users can activate the same buttons.
-document.querySelectorAll("[data-gallery]").forEach(galleryNode => {
-  const card = galleryNode.closest(".project-card");
-  const images = [...galleryNode.querySelectorAll("img[data-screen]")];
-  const bar = card?.querySelector(".gallery-bar");
-  if (!bar || images.length < 2) return;
-  let active = 0;
-  const labels = featured.find(p => p.id === galleryNode.dataset.gallery).screens.map(s => s.label);
-  const label = $(".gallery-label", bar), count = $(".gallery-count", bar);
-  bar.querySelectorAll("[data-gallery-step]").forEach(button => button.addEventListener("click", () => {
-    active = (active + Number(button.dataset.galleryStep) + images.length) % images.length;
-    images.forEach((img, i) => { img.hidden = i !== active; if (i === active) img.loading = "eager"; });
-    label.textContent = labels[active];
-    count.textContent = `${String(active+1).padStart(2,"0")} / ${String(images.length).padStart(2,"0")}`;
-  }));
-});
-
-// Scroll progress, active project index, and gentle reveal; content stays visible without observers.
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const progressBar = $(".scroll-progress span");
-let scrollFrame = 0;
-function updateScrollState() {
-  scrollFrame = 0;
-  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const progress = Math.min(1, Math.max(0, scrollY / max));
-  document.documentElement.style.setProperty("--scroll-progress", progress.toFixed(4));
-  if (progressBar) progressBar.style.width = `${progress*100}%`;
-  const cards = [...document.querySelectorAll(".project-card")];
-  if (!cards.length) return;
-  const focusY = innerHeight * .48;
-  let nearest = cards[0], dmin = Infinity;
-  cards.forEach(card => {
-    const r=card.getBoundingClientRect();
-    const d=focusY<r.top?r.top-focusY:focusY>r.bottom?focusY-r.bottom:0;
-    if(d<dmin){dmin=d;nearest=card;}
-    if(card.classList.contains("voltage-card")) {
-      if(reducedMotion.matches) card.style.removeProperty("--image-drift");
-      else { const drift=Math.max(-1,Math.min(1,(innerHeight*.52-(r.top+r.height*.5))/innerHeight))*10; card.style.setProperty("--image-drift",`${drift.toFixed(2)}px`); }
-    }
+// Progressive scroll reveals; no cards are hidden when motion is reduced or IO is unsupported.
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  document.querySelectorAll(".project-card,.archive-card").forEach((card, index) => {
+    card.classList.add("scroll-reveal");
+    card.style.setProperty("--reveal-delay", `${(index % 3) * 75}ms`);
+    revealObserver.observe(card);
   });
-  document.querySelectorAll("[data-index-link]").forEach(link => link.classList.toggle("is-current", link.dataset.indexLink === nearest.dataset.projectId));
-  const activeName = nearest.querySelector("h3")?.textContent || "Selected work";
-  document.querySelectorAll("[data-live-project]").forEach(node => node.textContent = activeName);
-  document.querySelectorAll("[data-live-index]").forEach(node => node.textContent = String(featured.findIndex(p=>p.id===nearest.dataset.projectId)+1).padStart(2,"0"));
-  document.querySelectorAll(".model-panel").forEach(panel => panel.style.setProperty("--scroll-y", reducedMotion.matches ? "0px" : `${-progress*16}px`));
-}
-window.addEventListener("scroll",()=>{if(!scrollFrame) scrollFrame=requestAnimationFrame(updateScrollState);},{passive:true});
-window.addEventListener("resize",updateScrollState,{passive:true});
-updateScrollState();
-if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  document.body.classList.add("js-motion");
-  const revealObserver = new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}}),{threshold:.06,rootMargin:"0px 0px -24px 0px"});
-  document.querySelectorAll(".reveal, .archive-card").forEach(node=>revealObserver.observe(node));
 }
 
-// Procedural Three.js models: a double helix, a stylized cell, and an abstract AI graph.
-async function init3D() {
-  const canvas = $("#workbench-canvas");
-  const stage = canvas?.closest(".model-stage");
-  if (!canvas || !stage) return;
-  let THREE;
-  try { const module = await import("./assets/three.module.min.js"); THREE = module.default || module; }
-  catch { return; }
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({canvas,alpha:true,antialias:!reducedMotion.matches,powerPreference:"low-power"}); }
-  catch { return; }
-  const fallback = $(".canvas-fallback",stage);
-  fallback.hidden = true;
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.45));
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35,1,.1,40); camera.position.set(0,0,6.2);
-  scene.add(new THREE.AmbientLight(0xffffff,1.7));
-  const key = new THREE.PointLight(0xffffff,24,18); key.position.set(3,3,5); scene.add(key);
-  const rim = new THREE.PointLight(0x52e8d0,10,16); rim.position.set(-3,-2,2); scene.add(rim);
-  const root = new THREE.Group(); scene.add(root);
-  const css = getComputedStyle(document.body);
-  const colors = [css.getPropertyValue("--accent").trim()||"#d7ff38",css.getPropertyValue("--accent-2").trim()||"#42ddc0",css.getPropertyValue("--hot").trim()||"#ff7159"];
-  const isVoltage = document.body.dataset.concept === "voltage";
-  const material = (color,opts={}) => new THREE.MeshStandardMaterial({color,metalness:isVoltage?.46:.38,roughness:isVoltage?.25:.3,...opts});
-  const pulseNodes=[], orbitalNodes=[];
-  function clearRoot(){ pulseNodes.length=0; orbitalNodes.length=0; for(const child of [...root.children]){child.traverse?.(o=>{o.geometry?.dispose?.(); if(Array.isArray(o.material)) o.material.forEach(m=>m.dispose?.()); else o.material?.dispose?.();}); root.remove(child);} }
-  function tube(points,radius,color,opacity=1){ const curve=new THREE.CatmullRomCurve3(points); const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,170,radius,7,false),material(color,{transparent:opacity<1,opacity,metalness:.28})); root.add(mesh); return mesh; }
-  function ball(position,r,color,size=.07){ const obj=new THREE.Mesh(new THREE.SphereGeometry(size,16,12),material(color,{emissive:color,emissiveIntensity:.08})); obj.position.copy(position); root.add(obj); return obj; }
-  function line(a,b,color,opacity=.45){ const geo=new THREE.BufferGeometry().setFromPoints([a,b]); root.add(new THREE.Line(geo,new THREE.LineBasicMaterial({color,transparent:true,opacity}))); }
-  function makeDNA(){
-    if(!isVoltage){
-      const a=[],b=[],steps=44,height=2.65,twist=Math.PI*5.3;
-      for(let i=0;i<=steps;i++){const t=i/steps,angle=t*twist,y=(t-.5)*height; a.push(new THREE.Vector3(Math.cos(angle)*.68,y,Math.sin(angle)*.68)); b.push(new THREE.Vector3(-Math.cos(angle)*.68,y,-Math.sin(angle)*.68)); if(i%4===0){line(a[i],b[i],colors[2],.55);ball(a[i],.035,colors[0],.055);ball(b[i],.035,colors[1],.055);}}
-      tube(a,.025,colors[0]); tube(b,.025,colors[1]);
-      const orbit=new THREE.Mesh(new THREE.TorusGeometry(1.18,.009,7,110),new THREE.MeshBasicMaterial({color:colors[2],transparent:true,opacity:.62})); orbit.rotation.set(.9,.35,.5); root.add(orbit);
-      return;
-    }
-    const a=[],b=[],steps=56,height=2.8,twist=Math.PI*6.1;
-    for(let i=0;i<=steps;i++){const t=i/steps,angle=t*twist,y=(t-.5)*height; a.push(new THREE.Vector3(Math.cos(angle)*.72,y,Math.sin(angle)*.72)); b.push(new THREE.Vector3(-Math.cos(angle)*.72,y,-Math.sin(angle)*.72)); if(i%4===0){line(a[i],b[i],colors[2],.62);const left=ball(a[i],.035,colors[0],.065),right=ball(b[i],.035,colors[1],.065);if(i%8===0){pulseNodes.push({mesh:left,phase:i*.23},{mesh:right,phase:i*.23+1.4});}}}
-    tube(a,.032,colors[0]); tube(b,.032,colors[1]);
-    const orbit=new THREE.Mesh(new THREE.TorusGeometry(1.2,.012,8,140),new THREE.MeshBasicMaterial({color:colors[2],transparent:true,opacity:.76})); orbit.rotation.set(.9,.35,.5); root.add(orbit); orbitalNodes.push({mesh:orbit,axis:"z",speed:.0022});
-    const outer=new THREE.Mesh(new THREE.TorusGeometry(1.58,.008,7,160),new THREE.MeshBasicMaterial({color:colors[1],transparent:true,opacity:.43})); outer.rotation.set(1.08,-.42,.8); root.add(outer); orbitalNodes.push({mesh:outer,axis:"y",speed:-.0014});
-    const satellitePath=new THREE.Group(); satellitePath.rotation.set(.68,.38,.22); root.add(satellitePath);
-    const satellite=new THREE.Mesh(new THREE.SphereGeometry(.085,20,16),material(colors[2],{emissive:colors[2],emissiveIntensity:.55,roughness:.18})); satellite.position.set(1.58,0,0); satellitePath.add(satellite); orbitalNodes.push({mesh:satellitePath,axis:"z",speed:.009});
-  }
-  function makeCell(){
-    const shell=new THREE.Mesh(new THREE.SphereGeometry(1.18,34,26),new THREE.MeshPhysicalMaterial({color:colors[1],transparent:true,opacity:.18,metalness:.16,roughness:.16,side:THREE.DoubleSide})); root.add(shell);
-    const wire=new THREE.Mesh(new THREE.SphereGeometry(1.2,22,16),new THREE.MeshBasicMaterial({color:colors[0],wireframe:true,transparent:true,opacity:.32})); root.add(wire);
-    const nucleus=ball(new THREE.Vector3(.05,.08,.08),.34,colors[2],.3);pulseNodes.push({mesh:nucleus,phase:0});
-    const nwire=new THREE.Mesh(new THREE.SphereGeometry(.37,20,14),new THREE.MeshBasicMaterial({color:colors[0],wireframe:true,transparent:true,opacity:.8})); nwire.position.copy(nucleus.position); root.add(nwire);
-    for(let i=0;i<7;i++){const angle=i*Math.PI*2/7; const p=new THREE.Vector3(Math.cos(angle)*(.72+(i%2)*.16),Math.sin(angle*1.6)*.58,Math.sin(angle)*.72); ball(p,.11,colors[i%2],.09); const ring=new THREE.Mesh(new THREE.TorusGeometry(.14,.012,6,26),new THREE.MeshBasicMaterial({color:colors[(i+1)%3],transparent:true,opacity:.8})); ring.position.copy(p); ring.rotation.set(angle,.5,angle); root.add(ring);}
-    const orbit=new THREE.Mesh(new THREE.TorusGeometry(1.48,.012,6,100),new THREE.MeshBasicMaterial({color:colors[2],transparent:true,opacity:.5})); orbit.rotation.set(.8,.2,.55); root.add(orbit);
-  }
-  function makeNetwork(){
-    const layers=[3,5,5,3],positions=[];
-    layers.forEach((count,layer)=>{const list=[]; for(let i=0;i<count;i++){const x=(layer-1.5)*.92,y=(i-(count-1)/2)*.52,z=Math.sin(i*1.8+layer)*.18;const p=new THREE.Vector3(x,y,z);list.push(p);const node=ball(p,.04,colors[(i+layer)%3],(i+layer)%3===0?.105:.075);pulseNodes.push({mesh:node,phase:layer*.8+i*.55});}positions.push(list);});
-    for(let k=0;k<positions.length-1;k++) positions[k].forEach((p,i)=>positions[k+1].forEach((q,j)=>{if((i+j+k)%2===0||k===1) line(p,q,colors[(i+j)%3],.34);}));
-    const halo=new THREE.Mesh(new THREE.TorusGeometry(2.05,.008,6,120),new THREE.MeshBasicMaterial({color:colors[1],transparent:true,opacity:.48})); halo.rotation.set(.25,.8,.2); root.add(halo);
-  }
-  const models={dna:{label:"Double helix",note:"Procedural biomolecule-inspired form.",make:makeDNA,coord:"DNA · 01"},cell:{label:"Cell / organelle study",note:"A stylized 3D cell visualization.",make:makeCell,coord:"BIO · 02"},network:{label:"Learning network",note:"An abstract procedural AI network.",make:makeNetwork,coord:"AI · 03"}};
-  let current="dna",dragging=false,lastX=0,lastY=0,raf=0,visible=true,scrollTurn=0;
-  const draw=()=>renderer.render(scene,camera);
-  function setModel(name){current=models[name]?name:"dna";clearRoot();models[current].make();root.rotation.set(.08,.2,0);$("#model-title").textContent=models[current].label;$("#model-caption").textContent=models[current].note;$("#model-coordinate").textContent=models[current].coord;document.querySelectorAll("[data-model]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.model===current)));draw();}
-  function resize(){const w=Math.max(stage.clientWidth,2),h=Math.max(stage.clientHeight,2);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw();}
-  const ro=new ResizeObserver(resize); ro.observe(stage); resize(); setModel(current);
-  document.querySelectorAll("[data-model]").forEach(btn=>btn.addEventListener("click",()=>setModel(btn.dataset.model)));
-  canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;root.rotation.y+=dx*.008;root.rotation.x+=dy*.008;draw();});
-  const stop=()=>dragging=false; canvas.addEventListener("pointerup",stop); canvas.addEventListener("pointercancel",stop); canvas.addEventListener("lostpointercapture",stop);
-  canvas.addEventListener("keydown",e=>{const step=.12;if(e.key==="ArrowLeft")root.rotation.y-=step;else if(e.key==="ArrowRight")root.rotation.y+=step;else if(e.key==="ArrowUp")root.rotation.x-=step;else if(e.key==="ArrowDown")root.rotation.x+=step;else return;e.preventDefault();draw();});
-  document.addEventListener("scroll",()=>{if(!reducedMotion.matches) scrollTurn=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))*.2;},{passive:true});
-  const observer=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;if(visible&&!reducedMotion.matches&&!raf)raf=requestAnimationFrame(animate);if(!visible&&raf){cancelAnimationFrame(raf);raf=0;}},{threshold:.02});observer.observe(stage);
-  function animate(t){if(!visible||reducedMotion.matches){raf=0;return;} if(!dragging){root.rotation.y+=isVoltage?.0019:.0016;root.rotation.z=Math.sin(t*.0002)*.05+scrollTurn;} if(isVoltage){orbitalNodes.forEach(({mesh,axis,speed})=>{mesh.rotation[axis]+=speed;}); pulseNodes.forEach(({mesh,phase})=>{const pulse=1+.14*Math.sin(t*.0022+phase);mesh.scale.setScalar(pulse);});}draw();raf=requestAnimationFrame(animate);}
-  if(!reducedMotion.matches) raf=requestAnimationFrame(animate);
-  reducedMotion.addEventListener?.("change",e=>{if(e.matches&&raf){cancelAnimationFrame(raf);raf=0;draw();}else if(!e.matches&&visible&&!raf)raf=requestAnimationFrame(animate);});
+// Project screenshot and source-artifact galleries (including the detail modal).
+document.addEventListener("click", event => {
+  const step = event.target.closest("[data-gallery-step]");
+  if (!step) return;
+  const container = step.closest("[data-gallery-container]");
+  if (!container) return;
+  const key = container.dataset.galleryContainer;
+  const match = key.match(/^(card|modal)-(.+)$/);
+  const project = match && projectMap.get(match[2]);
+  if (!project) return;
+  const visuals = project.visuals || [];
+  if (visuals.length < 2) return;
+  const index = (Number(container.dataset.index || 0) + Number(step.dataset.galleryStep) + visuals.length) % visuals.length;
+  const visual = visuals[index];
+  container.dataset.index = String(index);
+  const image = $(`[data-gallery-image]`, container);
+  image.src = visual.src;
+  image.alt = visual.alt;
+  $(`[data-gallery-label]`, container).textContent = visual.label;
+  $(`[data-gallery-count]`, container).textContent = `${String(index + 1).padStart(2,"0")} / ${String(visuals.length).padStart(2,"0")}`;
+});
+
+// Theme preference is saved locally; the page works even when storage is unavailable.
+const themeButton = $(".theme-toggle");
+const themeLabel = $(".theme-label");
+const themeIcon = $(".theme-icon");
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem("mohamed-portfolio-theme") || "dark"; } catch {}
+function applyTheme(theme) {
+  const light = theme === "light";
+  document.documentElement.dataset.theme = light ? "light" : "dark";
+  themeButton.setAttribute("aria-label", `Switch to ${light ? "dark" : "light"} theme`);
+  themeButton.title = `Switch to ${light ? "dark" : "light"} theme`;
+  themeLabel.textContent = light ? "Dark mode" : "Light mode";
+  themeIcon.textContent = light ? "☾" : "☼";
+  document.querySelector('meta[name="theme-color"]').content = light ? "#f5f3fc" : "#0b0c20";
 }
-init3D();
+applyTheme(savedTheme);
+themeButton.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem("mohamed-portfolio-theme", next); } catch {}
+});
+
+// Compact navigation for touch screens and narrow viewports.
+const menuButton = $(".menu-toggle");
+const navigation = $(".primary-nav");
+menuButton.addEventListener("click", () => {
+  const open = menuButton.getAttribute("aria-expanded") !== "true";
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  navigation.classList.toggle("is-open", open);
+});
+navigation.addEventListener("click", event => {
+  if (event.target.closest("a")) {
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation");
+    navigation.classList.remove("is-open");
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation");
+    navigation.classList.remove("is-open");
+    menuButton.focus();
+  }
+});
+
+// Accessible full detail views for every project.
+const projectDialog = $("#project-dialog");
+const dialogContent = $("#project-dialog-content");
+let previousTrigger = null;
+function openProjectDetails(project, trigger) {
+  if (!project) return;
+  previousTrigger = trigger;
+  const key = galleryKey("modal", project);
+  const tags = project.tags.map(tag => `<span>${esc(tag)}</span>`).join("");
+  const details = project.details.map(detail => `<li>${esc(detail)}</li>`).join("");
+  const tools = project.tags.length ? `<h3>Tools & focus</h3><div class="tag-list">${tags}</div>` : "";
+  dialogContent.innerHTML = `<div class="detail-layout"><div class="detail-media">${galleryMarkup(project,key,false)}</div><div class="detail-copy"><p class="eyebrow">${esc(project.category)}</p><h2 id="project-dialog-title">${esc(project.name)}</h2><p class="detail-summary">${esc(project.summary)}</p><h3>Project details</h3><ul>${details}</ul>${tools}<p class="project-credit">Built independently · solo project</p></div></div>`;
+  projectDialog.showModal();
+}
+document.addEventListener("click", event => {
+  const step = event.target.closest("[data-gallery-step]");
+  if (step) return;
+  const trigger = event.target.closest("[data-details]");
+  if (trigger) {
+    const [kind,key] = trigger.dataset.details.split(":");
+    const project = kind === "featured" ? projectMap.get(key) : archive[Number(key)];
+    openProjectDetails(project,trigger);
+    return;
+  }
+  if (event.target.closest("button,a,summary")) return;
+  const card = event.target.closest(".project-card,.archive-card");
+  if (card) openProjectDetails(projectMap.get(card.id.replace("project-","")),card.querySelector("[data-details]"));
+});
+$(".dialog-close").addEventListener("click", () => projectDialog.close());
+projectDialog.addEventListener("click", event => { if (event.target === projectDialog) projectDialog.close(); });
+projectDialog.addEventListener("close", () => previousTrigger?.focus());

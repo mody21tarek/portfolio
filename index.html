@@ -1,41 +1,88 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101517">
-  <meta name="description" content="Three new portfolio directions for Mohamed Tarek — AI student and independent developer.">
-  <title>Mohamed Tarek — New Portfolio Directions</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1312'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='27' font-weight='bold' fill='%23d7ff38'%3EMT%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0b0c20">
+  <meta name="description" content="Mohamed Tarek — AI student and independent developer. Selected work across healthcare AI, medical software, Bioinformatics, and full-stack products.">
+  <title>Mohamed Tarek — AI · Bioinformatics · Software</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0c20'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-size='32' font-weight='700' fill='%23b5a0ff'%3EMT%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
-<body data-concept="voltage">
-  <a class="skip-link" href="#app">Skip to content</a>
-  <div class="page-grain" aria-hidden="true"></div>
+<body>
+  <div class="site-backdrop" aria-hidden="true"><span class="backdrop-orbit orbit-a"></span><span class="backdrop-orbit orbit-b"></span><span class="backdrop-orbit orbit-c"></span><span class="backdrop-node node-a"></span><span class="backdrop-node node-b"></span></div>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand-lockup" href="#top" aria-label="Mohamed Tarek — back to top">
-      <span class="brand-mark">MT<span>.</span></span>
-      <span class="brand-name">Mohamed Tarek</span>
-    </a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
+    <a class="brand" href="#top" aria-label="Mohamed Tarek, back to top"><span class="brand-mark">M<span>T</span></span><span>Mohamed Tarek</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </nav>
-    <a class="header-cv" href="assets/mohamed-tarek-cv.pdf" download>Download CV <span aria-hidden="true">↗</span></a>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light mode</span></button>
+    </div>
   </header>
-  <section class="concept-picker" aria-label="Choose a new portfolio concept">
-    <div class="picker-label"><span class="picker-pulse" aria-hidden="true"></span><span>Three fresh directions</span><small>Use the tabs to compare</small></div>
-    <nav class="concept-tabs" aria-label="Portfolio concepts">
-      <a href="?concept=voltage#top" data-concept-link="voltage"><b>01</b><span>Voltage</span></a>
-      <a href="?concept=atlas#top" data-concept-link="atlas"><b>02</b><span>Bio-Atlas</span></a>
-      <a href="?concept=signal#top" data-concept-link="signal"><b>03</b><span>Signal / Form</span></a>
-    </nav>
-    <span class="picker-status">PALETTES ARE EASY TO CHANGE</span>
-  </section>
-  <main id="app" tabindex="-1"></main>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <script type="module" src="app.js"></script>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-contours" aria-hidden="true"></div>
+      <div class="hero-orb orb-one" aria-hidden="true"></div><div class="hero-orb orb-two" aria-hidden="true"></div>
+      <p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span> AI student <span class="slash">/</span> independent developer</p>
+      <h1 id="hero-title" class="hero-name"><span>Mohamed</span> <em>Tarek</em></h1>
+      <section class="bio-hero-visual robot-hero-visual" aria-label="Animated 3D-inspired AI robot illustration">
+        <div class="bio-visual-head"><span><i class="status-dot" aria-hidden="true"></i> AI / synthetic intelligence</span><b>ROBOT · 01</b></div>
+        <div class="robot-stage">
+          <div class="robot-grid" aria-hidden="true"></div>
+          <div class="robot-orbit orbit-outer" aria-hidden="true"></div><div class="robot-orbit orbit-inner" aria-hidden="true"></div><div class="robot-orbit orbit-equator" aria-hidden="true"></div>
+          <div class="robot-aura" aria-hidden="true"></div>
+          <img class="robot-model" src="assets/ai-robot-hero.webp" alt="A futuristic AI robot with cyan and violet lighting">
+          <span class="robot-data-chip chip-left"><b>NEURAL / 01</b><small>INFERENCE CORE</small></span>
+          <span class="robot-data-chip chip-right"><b>AI + BIO</b><small>CONNECTED SYSTEMS</small></span>
+          <span class="robot-star star-a" aria-hidden="true"></span><span class="robot-star star-b" aria-hidden="true"></span><span class="robot-star star-c" aria-hidden="true"></span>
+        </div>
+        <div class="bio-visual-caption"><b>Synthetic intelligence</b><span>Human-centered systems, built to think beyond the expected.</span><small>AI × BIO · VISUAL STUDY</small></div>
+      </section>
+      <div class="hero-bottom">
+        <p class="hero-intro">I’m an Artificial Intelligence student and independent developer working across healthcare AI, medical imaging, Bioinformatics, and full-stack software.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a><a class="button button-quiet" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+        <p class="hero-index"><span>01—05</span> Selected projects</p>
+      </div>
+      <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"><span aria-hidden="true">↓</span></a>
+    </section>
+
+    <div class="topic-strip" aria-label="Areas of work"><span>Healthcare AI</span><i aria-hidden="true">✳</i><span>Bioinformatics</span><i aria-hidden="true">✳</i><span>Medical software</span><i aria-hidden="true">✳</i><span>Full-stack products</span></div>
+
+    <section class="section work-section" id="work" aria-labelledby="work-title">
+      <div class="section-heading-row"><div><p class="eyebrow">Selected work <span>· 01—05</span></p><h2 id="work-title">Projects with a <em>purpose.</em></h2></div><p class="section-note">A selection of independent projects across AI, healthcare software, and product engineering.</p></div>
+      <div id="featured-projects" class="project-list" aria-live="off"></div>
+      <details class="archive" id="archive"><summary><span><b>Beyond the selection</b><small>11 additional independent projects</small></span><span class="archive-plus" aria-hidden="true">+</span></summary><div id="archive-grid" class="archive-grid"></div></details>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="section-topline"><span>01 / About</span><span>AI · Bioinformatics · Software</span></div>
+      <div class="about-grid"><h2 id="about-title">Curiosity, connected to <em>care.</em></h2><div class="about-copy"><p>I’m an Artificial Intelligence student at Delta University for Science and Technology and an independent developer. My work spans healthcare AI, medical imaging, Bioinformatics, and full-stack software.</p><p>I enjoy taking an idea from its first structure to an experience people can understand and use.</p><span class="small-label">A little about how I work</span><p class="about-aside">Thoughtful systems. Useful interfaces. A human point of view.</p></div></div>
+    </section>
+
+    <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+      <div><p class="eyebrow">Tools & disciplines</p><h2 id="skills-title">What I <em>work with.</em></h2></div><div class="skill-list" id="skill-list"></div>
+    </section>
+
+    <section class="section education-section" id="education" aria-labelledby="education-title">
+      <div class="section-topline"><span>02 / Learning</span><span>Education & training</span></div>
+      <div class="education-grid"><div><p class="eyebrow">Current studies</p><h2 id="education-title">Learning, then <em>building.</em></h2></div><div class="education-list">
+        <article class="education-item"><span class="item-meta">AI major · 2023–present</span><h3>Faculty of Artificial Intelligence</h3><p>Delta University for Science and Technology · Level 3 / Junior year</p></article>
+        <article class="education-item"><span class="item-meta">Training · October 2025</span><h3>Data Analysis Training</h3><p>Microsoft Egypt, Kheir Misr & MCIT</p></article>
+        <article class="education-item"><span class="item-meta">Certificates</span><p>ICDL · English B2 · Soft Skills · Marketing Fundamentals</p></article>
+      </div></div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-copy"><p class="eyebrow">03 / Contact</p><h2 id="contact-title">Let’s build what’s <em>next.</em></h2><p>Open to internships and entry-level opportunities in AI, healthcare software, and front-end development.</p><a class="button button-primary" href="mailto:mt2036633@gmail.com">Send an email <span aria-hidden="true">↗</span></a></div>
+      <div class="contact-links" aria-label="Contact links"><a href="mailto:mt2036633@gmail.com"><span>Email</span><b>mt2036633@gmail.com <i aria-hidden="true">↗</i></b></a><a href="https://github.com/mody21tarek" target="_blank" rel="noopener noreferrer"><span>GitHub</span><b>github.com/mody21tarek <i aria-hidden="true">↗</i></b></a><a href="https://www.linkedin.com/in/mohamed-tarek-827b48262" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><b>mohamed-tarek <i aria-hidden="true">↗</i></b></a></div>
+    </section>
+  </main>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title"><button class="dialog-close" type="button" aria-label="Close project details">×</button><div class="dialog-content" id="project-dialog-content"></div></dialog>
+  <footer class="site-footer"><a class="brand" href="#top"><span class="brand-mark">M<span>T</span></span><span>Mohamed Tarek</span></a><span>Independent work · AI / Bioinformatics / Software</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
