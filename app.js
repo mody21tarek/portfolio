@@ -1,163 +1,131 @@
 const featured = [
   {
-    id: "pawlogic", name: "PawLogic Smart Veterinary Hospital", category: "Veterinary AI · Health software",
-    summary: "Bilingual veterinary-hospital platform with owner, clinician, and admin workspaces alongside AI-supported clinical workflows.",
+    id: "pawlogic", name: "PawLogic Smart Veterinary Hospital", category: "Veterinary AI · Research prototype",
+    summary: "Bilingual veterinary-hospital prototype with owner, veterinarian, and administrator workspaces, connecting canine CKD and renal-ultrasound decision-support workflows. Outputs require veterinarian review; the system is not clinically validated.",
     details: [
-      "Combines bilingual English/Arabic pages with Arabic right-to-left support and a three-step appointment-booking flow.",
-      "Provides separate Pet Owner, Vet Clinical Desk, and Admin Dashboard workspaces; the owner portal includes medical history and an Egypt vaccination registry.",
-      "Includes a hybrid emergency-triage chat powered by the Gemini API.",
-      "Its FastAPI AI microservice connects renal-ultrasound inference, tabular canine-CKD models, Grad-CAM explainability, and BSAVA smart-pharmacy recommendations.",
-      "The documented stack includes a TypeScript full-stack app and Python AI service."
-    ], tags: ["English + Arabic RTL", "React · TypeScript", "FastAPI · PyTorch", "Clinical AI"],
+      "Arabic/English full-stack prototype with separate Owner, Vet, and Admin workspaces, a SQLite electronic health record, and a Python FastAPI AI service.",
+      "Combines canine CKD and IRIS workflows with renal-ultrasound analysis, imaging explainability, longitudinal records, and rule-based pharmacy support.",
+      "The URI-CADS EfficientNet-B0 ultrasound model reported 61.83% validation Macro AP and 82.05% mean validation ROC-AUC on 301 validation scans. The separate 291-image test split was held out and not evaluated in the audited notebook.",
+      "Prototype decision support only—not a clinically validated diagnostic system. Dataset provenance and individual contribution split remain to be confirmed."
+    ], tags: ["Arabic + English RTL", "React · TypeScript", "Express · SQLite", "FastAPI · PyTorch"],
+    visuals: []
+  },
+  {
+    id: "trainify", name: "Trainify / FitPro Coach (rebrand in progress)", category: "Fitness coaching · Prototype",
+    summary: "Coaching platform prototype for workout and nutrition plans, check-ins, goals, and coach–trainee messaging. Web/backend workflows are implemented; production deployment was not verified.",
+    details: [
+      "Trainify is the current web-facing brand, while FitPro Coach remains in backend, mobile, database, and deployment artifacts; the rebrand is in progress.",
+      "The codebase includes a Next.js/TypeScript web app and a NestJS backend using PostgreSQL, with Redis and an in-memory fallback.",
+      "Web chat uses HTTP polling; Socket.IO/WebSocket real-time chat is not implemented.",
+      "The Flutter project is an early UI prototype with limited local Hive storage for queued water-intake entries; server sync is not implemented.",
+      "Food scanning uses third-party APIs with simulation fallbacks. No model-accuracy benchmark or production deployment was verified; security hardening is incomplete."
+    ], tags: ["Next.js · TypeScript", "NestJS", "PostgreSQL · Redis", "Flutter · early shell"],
     visuals: [
-      {src:"assets/source-evidence/01_pawlogic_home.webp",alt:"PawLogic home page",label:"Product screenshot · home"},
-      {src:"assets/source-evidence/02_pawlogic_vet_clinical_desk.webp",alt:"PawLogic veterinarian clinical desk",label:"Product screenshot · clinical desk"},
-      {src:"assets/source-evidence/03_pawlogic_ai_ckd_assessment.webp",alt:"PawLogic AI canine kidney assessment workflow",label:"Product screenshot · AI assessment"}
+      {src:"assets/source-evidence/03_trainify_workflow.webp",alt:"Trainify account-creation form prototype with role selector",label:"Prototype screen · account creation"}
     ]
   },
   {
-    id: "trainify", name: "FitPro Coach · Trainify", category: "SaaS · Fitness technology",
-    summary: "Multi-tenant coaching software for fitness coaches and training brands to manage clients, plans, progress, and communication across web and mobile.",
+    id: "darak", name: "Darak Real Estate Platform", category: "Real estate · Full-stack prototype",
+    summary: "Arabic RTL property-discovery platform and CMS/CRM with admin and sales workspaces, listing management, PDF brochures, lead capture, and an asynchronous Google Sheets sync workflow. Public deployment is unconfirmed.",
     details: [
-      "The product includes a NestJS backend API, Next.js web application, and Flutter mobile client with offline synchronization.",
-      "Documented backend modules cover authentication, tenants, subscriptions, workouts, nutrition, check-ins, goals, chat, notifications, and templates.",
-      "Real-time communication uses Socket.IO; Redis supports caching and pub/sub.",
-      "The web dashboard includes Chart.js analytics, language context, and theme switching; the mobile app uses Hive for local offline persistence.",
-      "The source uses the names FitPro Coach and Trainify across related iterations."
-    ], tags: ["NestJS · TypeScript", "Next.js", "Flutter · offline sync", "Fitness SaaS"],
+      "React/TypeScript frontend with an Express backend, PostgreSQL, and Prisma; the verified data model contains 17 models.",
+      "Implements property catalog and listing workflows, media and PDF brochure management, brochure-gated lead capture, and admin/sales workspaces.",
+      "An asynchronous worker is designed to synchronize CRM leads to Google Sheets with retries and logs; a simulation fallback exists, so live sync use was not established.",
+      "The contact form displays a success toast; backend or email delivery was not verified. Automated tests were not rerun during the audit, so their current pass status is unverified; a prior Playwright roles test failed. Public deployment and real-world use remain unconfirmed."
+    ], tags: ["Arabic RTL", "React · TypeScript", "Express · PostgreSQL", "Prisma · Cloudinary"],
     visuals: [
-      {src:"assets/source-evidence/01_trainify_home.webp",alt:"Trainify product homepage",label:"Product screenshot · overview"},
-      {src:"assets/source-evidence/02_trainify_features.webp",alt:"Trainify coaching features",label:"Product screenshot · coaching features"},
-      {src:"assets/source-evidence/03_trainify_workflow.webp",alt:"Trainify coach and trainee workflow",label:"Product screenshot · workflow"}
-    ]
-  },
-  {
-    id: "darak", name: "Darak Real Estate Platform", category: "Real estate · Full-stack web",
-    summary: "Real-estate platform with a public property catalog and role-based workspace for listings, media, brochures, and sales leads.",
-    details: [
-      "The public catalog covers residential and commercial properties, houses, land, offices, and under-construction listings, with property detail and consultation pages.",
-      "Admin and sales workspaces document super-admin and sales roles, listing lifecycle statuses, and draft, published, or hidden visibility.",
-      "Media management includes Cloudinary image uploads and categorized PDF brochures such as project brochures, floor plans, and price lists.",
-      "The project also documents lead assignment, notifications, SEO fields, Google Sheets lead synchronization, and automated tests.",
-      "The source describes related implementation iterations, including a TanStack Start frontend."
-    ], tags: ["React · TypeScript", "PostgreSQL · Prisma", "Cloudinary", "Property platform"],
-    visuals: [
-      {src:"assets/source-evidence/01_darak_home.webp",alt:"Darak real-estate home page",label:"Product screenshot · home"},
-      {src:"assets/source-evidence/02_darak_residential_catalog.webp",alt:"Darak residential property catalog",label:"Product screenshot · catalog"},
+      {src:"assets/source-evidence/01_darak_home.webp",alt:"Darak Arabic RTL real-estate home page",label:"Product screenshot · home"},
+      {src:"assets/source-evidence/02_darak_residential_catalog.webp",alt:"Darak property catalog with listing filters",label:"Product screenshot · catalog"},
       {src:"assets/source-evidence/03_darak_consultations.webp",alt:"Darak consultations and information page",label:"Product screenshot · consultations"}
     ]
   },
   {
-    id: "retinaguard", name: "RetinaGuard AI", category: "Healthcare AI · Medical imaging",
-    summary: "Multi-platform diabetic-retinopathy screening workflow for fundus images, with deep-learning classification and Grad-CAM explainability.",
+    id: "retinaguard", name: "RetinaGuard AI", category: "Healthcare AI · Research prototype",
+    summary: "Educational/research workflow for five-class diabetic-retinopathy classification from fundus images, using an audited EfficientNet-B0 pipeline with Grad-CAM. It is not clinically validated or intended for standalone diagnosis.",
     details: [
-      "The documented model uses PyTorch and EfficientNet-B3 for diabetic-retinopathy image classification, with Grad-CAM comparison visualizations.",
-      "A Flutter mobile screening client supports image selection, localization, and inference requests.",
-      "The supplied project files also document an Expo/React Native application and a React/TypeScript/Vite clinical web frontend.",
-      "The project includes mobile and web components around the image-screening workflow."
-    ], tags: ["PyTorch · EfficientNet-B3", "Grad-CAM", "Flutter", "Web + mobile"],
+      "The audited dataset contains 3,662 APTOS 2019 fundus images (2,562 training, 731 validation, and 369 held-out test images). The primary PyTorch model is EfficientNet-B0 with four-way flip test-time augmentation and Grad-CAM.",
+      "The React/TypeScript and FastAPI workflow includes SQLite scan history and bilingual review/referral features.",
+      "The test set showed limited recall for severe (5.0%) and proliferative (10.0%) disease stages; the project is for education, demonstration, and research—not standalone diagnosis.",
+      "B3 artifacts exist, but the primary app uses B0. A partial B3 run and defense-deck metrics do not establish verified B3 performance. No clinical validation was found."
+    ], tags: ["PyTorch · EfficientNet-B0", "Grad-CAM", "React · FastAPI", "Fundus imaging"],
     visuals: [
-      {src:"assets/source-evidence/01_retinaguard_landing.webp",alt:"RetinaGuard AI landing page",label:"Product screenshot · overview"},
-      {src:"assets/source-evidence/02_retinaguard_analyze.webp",alt:"RetinaGuard AI image analysis screen",label:"Product screenshot · image analysis"},
-      {src:"assets/source-evidence/03_retinaguard_dashboard.webp",alt:"RetinaGuard AI dashboard",label:"Product screenshot · dashboard"}
+      {src:"assets/source-evidence/02_retinaguard_analyze.webp",alt:"RetinaGuard fundus-image analysis workflow",label:"Product screenshot · analysis"},
+      {src:"assets/source-evidence/03_retinaguard_dashboard.webp",alt:"RetinaGuard scan-history dashboard",label:"Product screenshot · dashboard"}
     ]
   },
   {
-    id: "hyperion", name: "Hyperion Radiology AI", category: "Medical software · Imaging workflow",
-    summary: "Windows desktop imaging workstation for viewing DICOM and common image formats, with AI-assisted draft-report workflows.",
+    id: "hyperion", name: "Hyperion Radiology AI", category: "Medical software · Local prototype",
+    summary: "Local Windows imaging prototype for common raster images and supported uncompressed 8/16-bit monochrome DICOM, with Gemini-assisted report drafts. Non-clinical; generated reports require physician review.",
     details: [
-      "A native Windows application built with Electron wraps a local Express server.",
-      "The viewer parses DICOM and also supports PNG, JPG, TIFF, WebP, and BMP inputs.",
-      "A PACS status panel and diagnostic workspace are presented in a dark clinical interface.",
-      "Case history is stored locally; the supplied documentation says patient records are not cached in a cloud database.",
-      "AI-assisted reports are drafts and include an explicit clinical-verification disclaimer."
-    ], tags: ["Electron · Node.js", "DICOM", "Windows desktop", "Radiology workflow"],
-    visuals: [
-      {src:"assets/source-evidence/01_hyperion_workspace.webp",alt:"Hyperion radiology diagnostic workspace",label:"Product screenshot · workspace"},
-      {src:"assets/source-evidence/02_hyperion_pacs_viewer_demo_xray.webp",alt:"Hyperion viewer using a public-domain chest X-ray sample",label:"Product screenshot · viewer demo"}
-    ]
+      "Electron application wrapping a local Node.js/Express server, with a client-side Canvas viewer for supported uncompressed 8/16-bit monochrome DICOM and common raster formats.",
+      "Gemini API generates draft reports and report-context chat; uploaded images and entered case/report context are sent to Google. Do not use real patient information.",
+      "Case history is stored in a local plaintext JSON archive. De-identification and archive encryption are not implemented; no PACS, DICOMweb, HL7, or EHR integration was verified.",
+      "No clinical validation or automated tests were found. This is not production-ready, and generated reports require physician review."
+    ], tags: ["Electron · Node.js", "Express", "DICOM · Canvas", "Gemini API"],
+    visuals: []
   }
 ];
 
 const archive = [
   {
-    id:"medaware",name:"MedAware AI",category:"Health AI · Medication information",
-    summary:"Bilingual educational medication lookup, drug-interaction checking, and handwritten-prescription reading for Egyptian-market medicines.",
+    id:"medaware",name:"MedAware AI",category:"Health AI · Educational prototype",
+    summary:"Bilingual medication-information and prescription-entry prototype for Egyptian-market products, with source-grounded retrieval, interaction lookup, product confirmation, and OCR-assisted entry. Pharmacist validation is pending.",
     details:[
-      "Medication lookup covers Egyptian-market medicines, active ingredients, drug–drug interactions, and FDA reference titles.",
-      "Handwritten prescription images are read using two OCR passes through the Gemini API. A medicine is marked as matched only when both passes agree; discrepancies are flagged for manual review.",
-      "The supplied project documentation says prescription images are not saved locally and the Gemini API key is kept in memory rather than written to disk or logged.",
-      "The documented workflows are medication-information and prescription-reading support; the source does not describe them as clinical advice."
-    ],tags:["Arabic + English","Medication lookup","Interaction checking","Prescription reader"],
-    visuals:[]
+      "The primary local workspace uses React/TypeScript, FastAPI, SQLite FTS5, and NetworkX GraphRAG for medication and leaflet retrieval.",
+      "The project requires user confirmation for product selection and OCR-based prescription entry; benchmark suites are team-authored or synthetic.",
+      "No clinical pharmacist validation or real-patient prescription testing was verified. A separate lightweight Windows build is not feature-equivalent to the primary workspace."
+    ],tags:["Arabic + English","React · FastAPI","GraphRAG · SQLite","OCR-assisted entry"],
+    visuals:[
+      {src:"assets/source-evidence/medaware-01-home.png",alt:"MedAware AI bilingual medication-information home screen",label:"Project screenshot · home"},
+      {src:"assets/source-evidence/medaware-02-drug-search.png",alt:"MedAware medication-catalog search results and product details",label:"Project screenshot · drug search"},
+      {src:"assets/source-evidence/medaware-03-interactions.png",alt:"MedAware interaction lookup showing warfarin and aspirin information",label:"Project screenshot · interaction lookup"},
+      {src:"assets/source-evidence/medaware-04-grounded-chat.png",alt:"MedAware chat answer grounded in an Egyptian Drug Authority leaflet",label:"Project screenshot · grounded chat"}
+    ]
   },
   {
-    id:"egypt-real-estate",name:"Egypt Real Estate Marketplace",category:"Web · Egyptian property listings",
-    summary:"Marketplace for browsing property listings for sale or rent, viewing locations, submitting listings, and managing them through a dashboard.",
-    details:[
-      "Listings display prices in Egyptian pounds, sale-or-rent status, location details, and property photos.",
-      "The documented Next.js app includes property browsing, listing creation, user-dashboard, and API sections.",
-      "Firebase supports application data and services; Google Maps provides geographic visualization.",
-      "The supplied source documents no verified UI screenshots or public demo for this project."
-    ],tags:["Next.js · React","Firebase","Google Maps","Marketplace"],visuals:[]
+    id:"egypt-real-estate",name:"Egypt Real Estate Marketplace",category:"Web · Documented prototype routes",
+    summary:"A separate Next.js prototype is documented with properties, add-listing, and dashboard routes; workflow behavior and public deployment were not verified.",
+    details:["The inventory refers to a separate Next.js/React project and names properties, add-listing, and dashboard routes; its source files were not included.","Firebase and Google Maps packages appear in the related audit, but use of either service was not verified.","A Paymob webhook route is documented as a stub. No verified public demo or project URL was supplied."],tags:["Next.js · React","Routes documented","Integrations unverified","No public demo verified"],visuals:[]
   },
   {
-    id:"quran",name:"Quran Recitation & AI Reflection App",category:"Web + Android · Arabic reading",
-    summary:"Arabic Quran reader and audio-recitation app with AI-assisted tafsir and reflection tools, personal notes, and daily devotional features.",
-    details:[
-      "Includes a Surah directory and reader powered by the AlQuran Cloud API, with last-read position tracking.",
-      "Multi-reciter audio playback supports ayah-level synchronization; Mishary Rashid Alafasy is the default reciter.",
-      "A server-side Gemini API integration supports AI tafsir, reflection, and verse contemplation.",
-      "The source also lists favorites, a personal notes archive, a devotional hub, prayer times, and web/Android packaging with Capacitor."
-    ],tags:["React · TypeScript","Gemini API","Capacitor","Web + Android"],
-    visuals:[{src:"assets/source-evidence/app_icon.webp",alt:"Quran Recitation and AI Reflection project app icon",label:"Supplied project asset · app icon"}]
+    id:"quran",name:"Quran Recitation & AI Reflection · Concept",category:"App concept · implementation not audited",
+    summary:"Concept entry for Quran reading, recitation, and AI reflection. The supplied inventory has no project source or report, so features, APIs, and platform support remain unverified.",
+    details:["No project-specific source files or audit report for this entry were included in the supplied inventory.","AlQuran Cloud, Gemini, synchronized audio, notes, Capacitor/Android packaging, and the listed technology stack were not independently verified."],tags:["Project concept","Source not in inventory"],visuals:[{src:"assets/source-evidence/app_icon.webp",alt:"Decorative Quran-themed app icon",label:"Decorative app icon · concept"}]
   },
   {
-    id:"car-showroom",name:"Car Showroom Web Application",category:"Web · Interactive product UI",
-    summary:"Responsive digital car-showroom concept with a vehicle catalog, interactive carousel, and motion transitions.",
-    details:[
-      "The project is documented as a modern digital showroom interface for presenting a vehicle catalog.",
-      "The responsive UI uses React components, Radix UI primitives, and Tailwind CSS.",
-      "Framer Motion provides transitions and Embla Carousel supports carousels; the source also lists routing and form libraries.",
-      "No verified project screenshot was included in the supplied materials; the card artwork is labeled as illustrative."
-    ],tags:["React · Vite","Tailwind CSS","Framer Motion","Embla Carousel"],visuals:[]
+    id:"car-showroom",name:"Car Showroom · Web UI Concept",category:"Web concept · source not in inventory",
+    summary:"Showroom interface concept; implementation, technology stack, carousel behavior, and motion effects were not verified in the supplied inventory.",
+    details:["The inventory has no Car Showroom source, report, or screenshot; React/Vite, Radix UI, Tailwind, Framer Motion, and Embla claims remain unverified.","No project-specific repository or public demo URL was supplied. The card uses an illustrative cover, not a project screenshot."],tags:["Web concept","Source not in inventory"],visuals:[]
   },
   {
     id:"canine-ckd",name:"Canine CKD & Renal Ultrasound Models",category:"AI · Veterinary imaging",
-    summary:"Machine-learning models for canine chronic-kidney-disease detection and staging, plus renal-ultrasound abnormality classification.",
-    details:[
-      "The suite includes binary CKD detection and a tabular scikit-learn model for multiclass staging.",
-      "A multi-label renal-ultrasound CNN classifies six documented abnormality labels: cyst, pyramid, hydronephrosis, others, bad_diff, and hyperecogenic.",
-      "The source describes class-imbalance weighting and per-class tuned decision thresholds. It reports validation F1 values ranging from 0.337 for “others” to 0.780 for hydronephrosis.",
-      "Grad-CAM explainability is integrated into the PawLogic AI microservice. The supplied image is a model-explainability artifact, not a product screenshot."
-    ],tags:["Python · PyTorch","scikit-learn","Renal ultrasound","Grad-CAM"],
-    visuals:[{src:"assets/source-evidence/09_AI_GradCAM_and_6Signs.webp",alt:"Canine renal-ultrasound model Grad-CAM and six-class artifact",label:"Source artifact · Grad-CAM and class examples"}]
+    summary:"Separate model suite for canine CKD and renal ultrasound, integrated with PawLogic. Dataset provenance and held-out evaluation gaps remain; outputs are preliminary decision support and require licensed veterinarian review.",
+    details:["The audited suite includes two GradientBoosting tabular CKD models, a ResNet50 binary ultrasound model, and an EfficientNet-B0 six-label URI-CADS classifier; training/evaluation scripts for the first three models were not found.","URI-CADS EfficientNet-B0 reported 61.83% validation Macro AP and 82.05% mean validation ROC-AUC on 301 scans. Thresholds were tuned on validation; the separate 291-scan test split was not evaluated.","Tabular CKD dataset provenance is unconfirmed. No held-out metrics were found for the tabular or ResNet50 models. No clinical validation was established; outputs require licensed veterinarian review."],tags:["Python · PyTorch","scikit-learn","Renal ultrasound","Preliminary decision support"],visuals:[]
   },
   {
-    id:"dermascan",name:"DermaScan AI · Skin Cancer Detection Concept",category:"Healthcare AI · Early concept",
-    summary:"Early concept and system architecture for a deep-learning skin-lesion screening workflow.",
-    details:[
-      "The supplied handoff describes a concept and system architecture intended to explore early screening of skin lesions.",
-      "The planned structure separates backend/app, frontend, model/checkpoints, data/raw, data/processed, and storage areas.",
-      "English and Arabic technical presentation decks document the proposed deep-learning system design.",
-      "The local backend, frontend, and model folders were empty scaffolding; the supplied source does not establish a runnable app or trained model. No app screenshot was supplied."
-    ],tags:["Concept","System architecture","Deep learning","Computer vision"],visuals:[]
+    id:"dermascan",name:"DermaScan AI · Early Academic Concept",category:"Healthcare AI · Early concept",
+    summary:"Academic concept and proposed system architecture for an AI-assisted skin-lesion screening workflow. The UI image is a concept mockup—not a working application.",
+    details:["The supplied materials include a dark-theme upload UI mockup, project documentation, and English/Arabic architecture decks.","No runnable frontend, backend, training pipeline, or verified model evaluation was found in the audited files.","The checkpoint artifact is corrupted and its provenance is unverified. This is not a finished app or clinically validated model."],tags:["Early concept","UI mockup","System architecture","Medical imaging"],visuals:[{src:"assets/source-evidence/dermascan-concept-ui.webp",alt:"DermaScan AI draft UI concept mockup, not a working interface",label:"Concept mockup · not implemented"},{src:"assets/source-evidence/dermascan-architecture.webp",alt:"DermaScan AI proposed architecture slide",label:"Concept artifact · architecture"}]
   },
   {
-    id:"pharmacy-drug-journey",name:"Glipizide vs. Repaglinide · Molecular Journey",category:"Bioinformatics · Scientific visualization",
-    summary:"Python-based molecular-visualization and educational-film pipeline comparing the pharmacokinetic journeys of Glipizide and Repaglinide.",
-    details:[
-      "The pipeline retrieves PubChem 2D/3D structures and conformers and renders CPK ball-and-stick molecular visuals.",
-      "The documented production is an 18-scene, three-minute Full HD film tracing tablet disintegration, absorption, hepatic metabolism, and excretion.",
-      "The source package includes 18 composited 1920×1080 keyframes, a shot list, visual style guide, and scientific review log grounded in PubChem, FDA, and NCBI references.",
-      "It also includes a synchronized Arabic voice-over script, SRT subtitles, English scientific HUD overlays, and Python production scripts."
-    ],tags:["Python","PubChem","Molecular visualization","Scientific film"],
-    visuals:[
-      {src:"assets/source-evidence/scene_01_opening.webp",alt:"Opening scene from the Glipizide and Repaglinide educational film",label:"Film frame · opening"},
-      {src:"assets/source-evidence/scene_02_authentic_3d_molecules.webp",alt:"Molecular visualization scene from the educational film",label:"Film frame · 3D molecules"},
-      {src:"assets/source-evidence/scene_08_liver_sinusoids_first_pass.webp",alt:"Liver-sinusoid first-pass scene from the educational film",label:"Film frame · hepatic metabolism"},
-      {src:"assets/source-evidence/scene_10_repaglinide_oatp1b1_cyp.webp",alt:"Repaglinide transport and metabolism scene from the educational film",label:"Film frame · Repaglinide"}
-    ]
+    id:"pharmacy-drug-journey",name:"Glipizide vs. Repaglinide · Visualization Concept",category:"Scientific visualization · concept",
+    summary:"Illustrative molecular and pharmaceutical visuals in the portfolio draft; the production workflow, source data, and drug-specific scientific claims were not verified in the supplied inventory.",
+    details:["The supplied inventory contains no project source package, film manifest, or scientific review record for this entry.","Drug structures and transport/metabolism depictions should be treated as illustrative, not as verified pharmacokinetic evidence. No public project link was supplied."],tags:["Concept artwork","Scientific review not supplied"],visuals:[{src:"assets/source-evidence/scene_01_opening.webp",alt:"Illustrative opening artwork with molecular graphics",label:"Illustrative artwork · opening"},{src:"assets/source-evidence/scene_02_authentic_3d_molecules.webp",alt:"Illustrative molecular graphics showing two ball-and-stick structures",label:"Illustrative artwork · molecules"},{src:"assets/source-evidence/scene_08_liver_sinusoids_first_pass.webp",alt:"Illustrative liver and vessel scene",label:"Illustrative artwork · liver"},{src:"assets/source-evidence/scene_10_repaglinide_oatp1b1_cyp.webp",alt:"Illustrative membrane and protein scene; drug-specific mechanism not verified",label:"Illustrative artwork · membrane"}]
+  },
+  {
+    id:"alu",name:"8-Bit ALU · Design Flowchart",category:"Digital logic · documentation artifact",
+    summary:"A supplied flowchart describes an 8-bit ALU workflow and eight operation choices; executable source and companion reports were not included in the inventory.",
+    details:["The visible flowchart lists ADD, SUB, AND, OR, XOR, NOT, SHL, and SHR, with result and flag outputs.","The supplied inventory did not contain C++ source/build evidence, a technical report, or a bilingual study guide; those claims remain unverified."],tags:["Digital logic","Flowchart artifact","Source not in inventory"],visuals:[{src:"assets/source-evidence/ALU_Flowchart.webp",alt:"8-bit ALU flowchart showing operation choices and result flags",label:"Flowchart · design artifact"}]
+  },
+  {
+    id:"csharp-apps",name:"C# Windows Forms & Database Apps",category:"Archived coursework · source not in inventory",
+    summary:"Archive entry for desktop/web coursework; source files were not included in the supplied inventory, so C#/.NET, database, and Razor Pages claims remain unverified.",
+    details:["The portfolio draft describes Windows Forms CRUD, SQL Server LocalDB, and ASP.NET Core Razor Pages, but those details could not be independently checked against the supplied inventory.","No verified project UI screenshots or project-specific repository/demo links were supplied."],tags:["Archived coursework","Source not in inventory"],visuals:[]
+  },
+  {
+    id:"coffee-shop",name:"Coffee Shop Static Website",category:"Archived · Front-end",
+    summary:"Archive entry for an early coffee-shop website; source files and project-specific screenshots were not included in the supplied inventory.",
+    details:["The claimed HTML/CSS/JavaScript structure and responsive behavior were not independently verified from the supplied inventory.","No project-specific public repository or live-demo link was verified; the card uses an illustrative cover, not a project screenshot."],tags:["Archived project","Source not in inventory"],visuals:[]
   },
   {
     id:"data-analysis",name:"Data Analysis Dashboard",category:"Data analysis · Portfolio listing",
@@ -168,118 +136,66 @@ const archive = [
       "A similarly named folder contained 12 course videos, not a dashboard project. The supplied materials therefore do not verify a Power BI dashboard, dataset, KPIs, or implementation details.",
       "No project screenshot was supplied; the card uses a clearly labeled illustrative cover rather than a fabricated dashboard image."
     ],tags:["Portfolio listing","Project source not verified"],visuals:[]
-  },
-  {
-    id:"alu",name:"8-Bit ALU Simulator",category:"Computer science · C++17",
-    summary:"Standalone C++17 simulator for low-level 8-bit arithmetic and bitwise logic operations, with a report, bilingual study guide, and flowchart.",
-    details:[
-      "Implemented as a zero-dependency, single-file C++17 program for coursework and educational demonstration.",
-      "The supplied source states that it compiles with -Wall -Wextra -pedantic -O2.",
-      "The project package includes a four-page technical report, Arabic/English study guide, and system flowchart.",
-      "The card image is the supplied flowchart artifact, not an application screenshot."
-    ],tags:["C++17","Digital logic","Flowchart","Technical report"],
-    visuals:[{src:"assets/source-evidence/ALU_Flowchart.webp",alt:"8-bit ALU simulator source flowchart",label:"Source artifact · system flowchart"}]
-  },
-  {
-    id:"csharp-apps",name:"C# Windows Forms & Database Apps",category:"Archived coursework · C#/.NET",
-    summary:"Archived desktop and web coursework exploring Windows Forms interfaces, database operations, and ASP.NET Core Razor Pages.",
-    details:[
-      "The documented Hospital Patient Records Windows Forms app supports insert, new, update, and delete operations for patient fields.",
-      "The coursework also includes a Windows Forms calculator and a FLASH POINT app backed by a local SQL Server .mdf database.",
-      "An ASP.NET Core Razor Pages exercise includes Index, About, Contact, and Privacy pages.",
-      "The source describes foundational practice in CRUD operations, desktop GUI design, local SQL Server integration, and Razor Pages. No verified UI screenshots were supplied."
-    ],tags:["C# · .NET","Windows Forms","SQL Server LocalDB","ASP.NET Core"],visuals:[]
-  },
-  {
-    id:"coffee-shop",name:"Coffee Shop Static Website",category:"Archived · Front-end",
-    summary:"Early static coffee-shop website exploring responsive front-end layout, styling, and small-business storefront assets.",
-    details:[
-      "The source describes a static project organized into index.html, CSS, JavaScript, images, and favicon assets.",
-      "Its documented scope is practice with responsive front-end layout, styling, and static asset organization.",
-      "The handoff identifies this as an archived early web project and includes no verified UI screenshot, public repository, or live demo."
-    ],tags:["HTML5","CSS3","JavaScript","Static site"],visuals:[]
   }
 ];
 
-const skills = ["Python", "JavaScript", "React", "Node.js", "FastAPI", "Electron.js", "Healthcare AI", "Bioinformatics", "Deep Learning", "Computer Vision", "Medical Imaging", "DICOM / PACS", "Power BI", "Power Query", "SQL", "Git / GitHub"];
+const skills = ["Python", "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "NestJS", "FastAPI", "PyTorch", "Computer vision", "DICOM imaging", "PostgreSQL · SQLite", "Grad-CAM", "Flutter prototypes", "Power BI", "Git / GitHub"];
 const $ = (selector, root = document) => root.querySelector(selector);
-const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const esc = (value) => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const galleryKey = (scope, project) => `${scope}-${project.id}`;
 
 function galleryMarkup(project, key, compact = false) {
   const visuals = project.visuals || [];
   if (!visuals.length) {
-    const title = project.id === "data-analysis" ? "SOURCE DETAILS NOT VERIFIED" : (project.name.split(/[·&]/)[0].trim().toUpperCase());
-    const label = project.id === "data-analysis" ? "NO SOURCE SCREENSHOTS PROVIDED" : project.id === "medaware" ? "TEXT-ONLY ABSTRACT COVER · NO PROJECT IMAGE" : "ILLUSTRATIVE COVER · NOT A PROJECT SCREENSHOT";
-    const ariaLabel = project.id === "medaware" ? "Text-based abstract MedAware AI cover; no project screenshot or photograph displayed" : `Illustrative cover for ${project.name}; not an app screenshot`;
-    const coverClass = project.id === "medaware" ? " medaware-text-cover" : "";
-    return `<div class="archive-illustration project-cover art-${(archive.indexOf(project) % 10) + 2}${coverClass}" role="img" aria-label="${esc(ariaLabel)}"><span class="illustration-orbit" aria-hidden="true"></span><span class="illustration-shape" aria-hidden="true"></span><b>${esc(title)}</b><small>${esc(label)}</small></div>`;
+    const title = project.name.split(/[·&]/)[0].trim().toUpperCase();
+    return `<div class="archive-illustration project-cover art-${(archive.indexOf(project) % 10) + 2}" role="img" aria-label="Illustrative cover for ${esc(project.name)}; not a project screenshot"><span class="illustration-orbit" aria-hidden="true"></span><span class="illustration-shape" aria-hidden="true"></span><b>${esc(title)}</b><small>PROJECT SUMMARY · NO SCREENSHOT</small></div>`;
   }
   const item = visuals[0];
-  return `<div class="project-gallery ${compact ? "is-compact" : ""}" data-gallery-container="${esc(key)}" data-index="0">
-    <img data-gallery-image src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy">
-    <div class="gallery-bar"><span data-gallery-label>${esc(item.label)}</span>${visuals.length > 1 ? `<div class="gallery-controls" role="group" aria-label="${esc(project.name)} image gallery"><button type="button" data-gallery-step="-1" aria-label="Previous image">←</button><span data-gallery-count>01 / ${String(visuals.length).padStart(2,"0")}</span><button type="button" data-gallery-step="1" aria-label="Next image">→</button></div>` : ""}</div>
-  </div>`;
+  return `<div class="project-gallery ${compact ? "is-compact" : ""}" data-gallery-container="${esc(key)}" data-index="0"><img data-gallery-image src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy"><div class="gallery-bar"><span data-gallery-label>${esc(item.label)}</span>${visuals.length > 1 ? `<div class="gallery-controls" role="group" aria-label="${esc(project.name)} image gallery"><button type="button" data-gallery-step="-1" aria-label="Previous image">←</button><span data-gallery-count>01 / ${String(visuals.length).padStart(2,"0")}</span><button type="button" data-gallery-step="1" aria-label="Next image">→</button></div>` : ""}</div></div>`;
 }
 
 function renderProject(project, index) {
   const tags = project.tags.map(tag => `<span>${esc(tag)}</span>`).join("");
-  return `<article class="project-card" id="project-${esc(project.id)}">
-    <div class="project-visual"><div class="project-media">${galleryMarkup(project,galleryKey("card",project),true)}</div></div>
-    <div class="project-copy"><div class="project-meta"><span>${String(index + 1).padStart(2,"0")} / 05</span><span>${esc(project.category)}</span></div><h3>${esc(project.name)}</h3><p>${esc(project.summary)}</p><div class="tag-list">${tags}</div><p class="project-credit">Built independently · solo project</p><button class="project-details-trigger" type="button" data-details="featured:${esc(project.id)}">Explore full project details <span aria-hidden="true">↗</span></button></div>
-  </article>`;
+  return `<article class="project-card" id="project-${esc(project.id)}"><div class="project-visual"><div class="project-media">${galleryMarkup(project,galleryKey("card",project),true)}</div></div><div class="project-copy"><div class="project-meta"><span>${String(index + 1).padStart(2,"0")} / 05</span><span>${esc(project.category)}</span></div><h3>${esc(project.name)}</h3><p>${esc(project.summary)}</p><div class="tag-list">${tags}</div><button class="project-details-trigger" type="button" data-details="featured:${esc(project.id)}">Explore project details <span aria-hidden="true">↗</span></button></div></article>`;
 }
 
 function renderArchive(project, index) {
   const tags = project.tags.map(tag => `<span>${esc(tag)}</span>`).join("");
-  return `<article class="archive-card" id="project-${esc(project.id)}"><div class="archive-image">${galleryMarkup(project,galleryKey("card",project),true)}</div><p class="archive-meta">${String(index + 6).padStart(2,"0")} · ${esc(project.category)}</p><h3>${esc(project.name)}</h3><p>${esc(project.summary)}</p><div class="tag-list">${tags}</div><p class="project-credit">Built independently · solo project</p><button class="project-details-trigger" type="button" data-details="archive:${index}">Explore full project details <span aria-hidden="true">↗</span></button></article>`;
+  return `<article class="archive-card" id="project-${esc(project.id)}"><div class="archive-image">${galleryMarkup(project,galleryKey("card",project),true)}</div><p class="archive-meta">${String(index + 6).padStart(2,"0")} · ${esc(project.category)}</p><h3>${esc(project.name)}</h3><p>${esc(project.summary)}</p><div class="tag-list">${tags}</div><button class="project-details-trigger" type="button" data-details="archive:${index}">Explore project details <span aria-hidden="true">↗</span></button></article>`;
 }
 
-const allProjects = [...featured, ...archive];
-const projectMap = new Map(allProjects.map(project => [project.id, project]));
+const projectMap = new Map([...featured, ...archive].map(project => [project.id, project]));
 $("#featured-projects").innerHTML = featured.map(renderProject).join("");
 $("#archive-grid").innerHTML = archive.map(renderArchive).join("");
 $("#skill-list").innerHTML = skills.map(skill => `<span>${esc(skill)}</span>`).join("");
 
-// Progressive scroll reveals; no cards are hidden when motion is reduced or IO is unsupported.
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-  document.querySelectorAll(".project-card,.archive-card").forEach((card, index) => {
-    card.classList.add("scroll-reveal");
-    card.style.setProperty("--reveal-delay", `${(index % 3) * 75}ms`);
-    revealObserver.observe(card);
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+  }), {threshold:0.12, rootMargin:"0px 0px -35px 0px"});
+  document.querySelectorAll(".project-card,.archive-card").forEach((card,index) => {
+    card.classList.add("scroll-reveal"); card.style.setProperty("--reveal-delay", `${(index % 3) * 75}ms`); observer.observe(card);
   });
 }
 
-// Project screenshot and source-artifact galleries (including the detail modal).
 document.addEventListener("click", event => {
   const step = event.target.closest("[data-gallery-step]");
   if (!step) return;
   const container = step.closest("[data-gallery-container]");
   if (!container) return;
-  const key = container.dataset.galleryContainer;
-  const match = key.match(/^(card|modal)-(.+)$/);
+  const match = container.dataset.galleryContainer.match(/^(card|modal)-(.+)$/);
   const project = match && projectMap.get(match[2]);
-  if (!project) return;
-  const visuals = project.visuals || [];
+  const visuals = project?.visuals || [];
   if (visuals.length < 2) return;
   const index = (Number(container.dataset.index || 0) + Number(step.dataset.galleryStep) + visuals.length) % visuals.length;
   const visual = visuals[index];
   container.dataset.index = String(index);
-  const image = $(`[data-gallery-image]`, container);
-  image.src = visual.src;
-  image.alt = visual.alt;
-  $(`[data-gallery-label]`, container).textContent = visual.label;
-  $(`[data-gallery-count]`, container).textContent = `${String(index + 1).padStart(2,"0")} / ${String(visuals.length).padStart(2,"0")}`;
+  const image = $("[data-gallery-image]", container);
+  image.src = visual.src; image.alt = visual.alt;
+  $("[data-gallery-label]", container).textContent = visual.label;
+  $("[data-gallery-count]", container).textContent = `${String(index + 1).padStart(2,"0")} / ${String(visuals.length).padStart(2,"0")}`;
 });
 
-// Theme preference is saved locally; the page works even when storage is unavailable.
 const themeButton = $(".theme-toggle");
 const themeLabel = $(".theme-label");
 const themeIcon = $(".theme-icon");
@@ -292,16 +208,14 @@ function applyTheme(theme) {
   themeButton.title = `Switch to ${light ? "dark" : "light"} theme`;
   themeLabel.textContent = light ? "Dark mode" : "Light mode";
   themeIcon.textContent = light ? "☾" : "☼";
-  document.querySelector('meta[name="theme-color"]').content = light ? "#f5f3fc" : "#0b0c20";
+  $("meta[name='theme-color']").content = light ? "#f5f3fc" : "#0b0c20";
 }
 applyTheme(savedTheme);
 themeButton.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  applyTheme(next);
-  try { localStorage.setItem("mohamed-portfolio-theme", next); } catch {}
+  applyTheme(next); try { localStorage.setItem("mohamed-portfolio-theme", next); } catch {}
 });
 
-// Compact navigation for touch screens and narrow viewports.
 const menuButton = $(".menu-toggle");
 const navigation = $(".primary-nav");
 menuButton.addEventListener("click", () => {
@@ -311,22 +225,12 @@ menuButton.addEventListener("click", () => {
   navigation.classList.toggle("is-open", open);
 });
 navigation.addEventListener("click", event => {
-  if (event.target.closest("a")) {
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation");
-    navigation.classList.remove("is-open");
-  }
+  if (event.target.closest("a")) { menuButton.setAttribute("aria-expanded","false"); menuButton.setAttribute("aria-label","Open navigation"); navigation.classList.remove("is-open"); }
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation");
-    navigation.classList.remove("is-open");
-    menuButton.focus();
-  }
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") { menuButton.setAttribute("aria-expanded","false"); menuButton.setAttribute("aria-label","Open navigation"); navigation.classList.remove("is-open"); menuButton.focus(); }
 });
 
-// Accessible full detail views for every project.
 const projectDialog = $("#project-dialog");
 const dialogContent = $("#project-dialog-content");
 let previousTrigger = null;
@@ -336,23 +240,16 @@ function openProjectDetails(project, trigger) {
   const key = galleryKey("modal", project);
   const tags = project.tags.map(tag => `<span>${esc(tag)}</span>`).join("");
   const details = project.details.map(detail => `<li>${esc(detail)}</li>`).join("");
-  const tools = project.tags.length ? `<h3>Tools & focus</h3><div class="tag-list">${tags}</div>` : "";
-  dialogContent.innerHTML = `<div class="detail-layout"><div class="detail-media">${galleryMarkup(project,key,false)}</div><div class="detail-copy"><p class="eyebrow">${esc(project.category)}</p><h2 id="project-dialog-title">${esc(project.name)}</h2><p class="detail-summary">${esc(project.summary)}</p><h3>Project details</h3><ul>${details}</ul>${tools}<p class="project-credit">Built independently · solo project</p></div></div>`;
+  dialogContent.innerHTML = `<div class="detail-layout"><div class="detail-media">${galleryMarkup(project,key,false)}</div><div class="detail-copy"><p class="eyebrow">${esc(project.category)}</p><h2 id="project-dialog-title">${esc(project.name)}</h2><p class="detail-summary">${esc(project.summary)}</p><h3>Project details</h3><ul>${details}</ul><h3>Tools & focus</h3><div class="tag-list">${tags}</div></div></div>`;
   projectDialog.showModal();
 }
 document.addEventListener("click", event => {
-  const step = event.target.closest("[data-gallery-step]");
-  if (step) return;
   const trigger = event.target.closest("[data-details]");
   if (trigger) {
     const [kind,key] = trigger.dataset.details.split(":");
     const project = kind === "featured" ? projectMap.get(key) : archive[Number(key)];
-    openProjectDetails(project,trigger);
-    return;
+    openProjectDetails(project, trigger);
   }
-  if (event.target.closest("button,a,summary")) return;
-  const card = event.target.closest(".project-card,.archive-card");
-  if (card) openProjectDetails(projectMap.get(card.id.replace("project-","")),card.querySelector("[data-details]"));
 });
 $(".dialog-close").addEventListener("click", () => projectDialog.close());
 projectDialog.addEventListener("click", event => { if (event.target === projectDialog) projectDialog.close(); });
